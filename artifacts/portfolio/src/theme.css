@@ -225,11 +225,12 @@ body { background: var(--canvas); }
   --ink-primary: #f3f3ef; --ink-secondary: #c4c6cb; --ink-muted: #a0a5ae;
   --signal: #9baeff; --signal-ink: #101525; --rule: #383c43; --signal-wash: #222b42;
 }
+/* Feature sections drop to true black, so the page alternates two flat dark neutrals. */
 .portfolio-shell :is(#technology-bands,#proof,#projects,#achievement,#github) {
-  color-scheme: light;
-  --canvas: #e8edf4; --panel: #ced9e8; --panel-raised: #f5f7fb;
-  --ink-primary: #202226; --ink-secondary: #414750; --ink-muted: #5c626c;
-  --signal: #304fa8; --signal-ink: #ffffff; --rule: #a0afc3; --signal-wash: #d2ddef;
+  color-scheme: dark;
+  --canvas: #050505; --panel: #111111; --panel-raised: #1a1a1a;
+  --ink-primary: #f3f3ef; --ink-secondary: #c4c6cb; --ink-muted: #a0a5ae;
+  --signal: #9baeff; --signal-ink: #101525; --rule: #262626; --signal-wash: #161a26;
 }
 .portfolio-shell [data-section-theme] {
   --rv-bg: var(--canvas); --rv-surface: var(--panel); --rv-surface-raised: var(--panel-raised);
@@ -555,7 +556,7 @@ body { background: var(--canvas); }
 }
 @media (hover: hover) and (pointer: fine) {
   .portfolio-shell :is([data-testid="button-mobile-menu"], [data-hero-action], .project-actions :is(a, button), .contact-primary-cta, [data-rating-star]):hover {
-    box-shadow: inset 0 0 0 1px var(--signal), 0 0 12px var(--signal-wash);
+    box-shadow: inset 0 0 0 1px var(--signal);
   }
 }
 .portfolio-shell .portfolio-music-controller {
@@ -705,3 +706,183 @@ body { background: var(--canvas); }
     }
   }
 }
+
+
+/* ==========================================================================
+   Editorial layer: flat surfaces, hairline rules, light display type and
+   tracked captions. No glows, gradients, glass or hover lifts.
+   ========================================================================== */
+
+.portfolio-shell [data-section-theme] { border-top: 1px solid var(--rule); }
+.portfolio-shell #home[data-section-theme] { border-top: 0; }
+.portfolio-shell :is(#projects,#achievement,#github)[data-section-theme] { border-radius: 0; }
+
+/* Captions: small, uppercase, widely tracked, quiet. */
+.portfolio-shell :is(.section-kicker,.projects-kicker,.project-type,.proof-index) {
+  color: var(--ink-muted) !important;
+  font-size: .66rem;
+  font-weight: 500;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+/* Display headings: light weight, tight, large. The accent word carries colour alone. */
+.portfolio-shell :is(.projects-title,.portfolio-section-heading,.portfolio-award-heading) { font-weight: 300; letter-spacing: -.045em; }
+.portfolio-shell #github .github-heading h2 { font-weight: 300; letter-spacing: -.045em; }
+.portfolio-shell .projects-title .project-heading-accent { font-weight: 300; font-style: italic; }
+.portfolio-shell :is(.hero-name-accent,.project-heading-accent) { color: var(--signal); text-shadow: none; }
+
+/* Proof strip: three columns split by hairlines, no tiles. */
+.portfolio-shell .proof-item { background: transparent; border-radius: 0; }
+.portfolio-shell .proof-item strong { font-weight: 500; }
+
+/* Project media: plain frame, no shadow. */
+.portfolio-shell .project-visual { border: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+
+/* Buttons: flat, square, colour change only. */
+.portfolio-shell :is(.hero-primary,.hero-secondary,.project-link) { border-radius: 0; box-shadow: none; }
+
+/* Hero identity panel stays a flat block. */
+.portfolio-shell .hero-identity-frame { border-radius: 0; box-shadow: none; }
+
+/* Cards in about, journey and awards read as ruled records, not floating cards. */
+.portfolio-shell :is(.achievement-milestone-card,.award-record) { border-radius: 0; box-shadow: none !important; }
+
+html { scrollbar-color: #2a2a2a #050505; scrollbar-width: thin; }
+
+/* GitHub repositories as a ruled, numbered list. */
+.repo-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.repo-row {
+  display: grid; grid-template-columns: 2.5rem minmax(0,1fr) auto; align-items: baseline; gap: 1.25rem;
+  padding: 1.35rem 0; border-bottom: 1px solid var(--rule); color: var(--ink-primary);
+  transition: color .25s ease;
+}
+.repo-row-index { color: var(--ink-muted); font: 500 .66rem var(--font-mono); letter-spacing: .14em; }
+.repo-row-main { display: grid; gap: .3rem; min-width: 0; }
+.repo-row-name { font-size: clamp(1.15rem,2vw,1.5rem); font-weight: 400; letter-spacing: -.02em; }
+.repo-row-description { color: var(--ink-secondary); font-size: .9rem; line-height: 1.55; }
+.repo-row-meta { color: var(--ink-muted); font-size: .62rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; }
+.repo-row-side { display: flex; align-items: center; gap: 1rem; color: var(--ink-muted); font-size: .8rem; white-space: nowrap; }
+.repo-row-arrow { transition: transform .25s ease, color .25s ease; }
+.repo-row:hover .repo-row-name, .repo-row:hover .repo-row-arrow { color: var(--signal); }
+.repo-row:hover .repo-row-arrow { transform: translate(2px,-2px); }
+@media (max-width: 639px) {
+  .repo-row { grid-template-columns: 2rem minmax(0,1fr); }
+  .repo-row-side { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .repo-row:hover .repo-row-arrow { transform: none; } }
+.portfolio-shell .github-stats > div > p:first-child { font-weight: 300; font-size: clamp(1.8rem,3vw,2.4rem); letter-spacing: -.04em; color: var(--ink-primary) !important; }
+.portfolio-shell .github-stats > div > p:last-child { font-size: .66rem; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-muted) !important; }
+
+/* ==========================================================================
+   Archive + closing zone: same editorial language as the main sections.
+   ========================================================================== */
+.archive-heading {
+  display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); align-items: end; gap: 2rem;
+  margin-bottom: 0; padding-bottom: clamp(1.25rem,3vw,2.5rem); border-bottom: 1px solid var(--rule); text-align: left;
+}
+.archive-heading .section-kicker { margin-bottom: .7rem; }
+.archive-heading .portfolio-section-heading { margin: 0; color: var(--ink-primary); font-size: clamp(2.6rem,6vw,5rem); line-height: 1.02; }
+.archive-heading-description { max-width: 32ch; margin: 0; color: var(--ink-secondary); font-size: clamp(1rem,1.5vw,1.2rem); line-height: 1.5; }
+@media (max-width: 760px) { .archive-heading { grid-template-columns: minmax(0,1fr); gap: .8rem; } }
+
+.archive-list { list-style: none; margin: 0; padding: 0; }
+.archive-row {
+  display: grid; grid-template-columns: 7rem minmax(0,1fr) auto; align-items: baseline; gap: 1.5rem;
+  padding: 1.6rem 0; border-bottom: 1px solid var(--rule);
+}
+.repo-list .archive-row { grid-template-columns: 2.5rem minmax(0,1fr) auto; }
+.archive-row-index { color: var(--ink-muted); font: 500 .66rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.archive-row-title { margin: 0; color: var(--ink-primary); font-size: clamp(1.15rem,2vw,1.5rem); font-weight: 400; letter-spacing: -.02em; }
+.archive-row-text { margin: 0; max-width: 62ch; color: var(--ink-secondary); font-size: .92rem; line-height: 1.6; }
+.archive-row-more { justify-self: start; color: var(--signal); font-size: .66rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; }
+.archive-row-side { display: grid; justify-items: end; gap: .8rem; }
+.archive-row-meta { color: var(--ink-muted); font-size: .62rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; }
+.archive-row-thumb { width: 7.5rem; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--rule); }
+.archive-empty { margin: 0; padding: 1.6rem 0; border-bottom: 1px solid var(--rule); color: var(--ink-muted); font-size: .9rem; }
+@media (max-width: 639px) {
+  .archive-row { grid-template-columns: minmax(0,1fr); gap: .6rem; }
+  .archive-row-side { justify-items: start; }
+}
+
+/* Music: square cards, flat player. */
+.portfolio-shell #music .music-card { border-radius: 0; }
+.portfolio-shell #music .music-card[aria-pressed="true"] { background-color: var(--panel-raised) !important; border-color: var(--signal) !important; }
+
+/* Modals and form controls lose the frosted look. */
+.portfolio-shell .archive-modal { background: var(--panel-raised); border-color: var(--rule) !important; }
+.portfolio-shell #comments :is(input,textarea,select) { border-radius: 0; }
+.portfolio-shell .archive-submit {
+  border: 1px solid var(--signal); background: var(--signal); color: var(--signal-ink);
+  letter-spacing: .2em; text-transform: uppercase; font-size: .72rem; transition: background-color .25s ease, color .25s ease;
+}
+.portfolio-shell .archive-submit:hover:not(:disabled) { background: transparent; color: var(--signal); }
+.portfolio-shell .rating-block [data-rating-star] { border-radius: 0; }
+.portfolio-shell .secondary-archive-tools :is(.portfolio-roast-trigger,.portfolio-terminal-trigger) { border-radius: 0; }
+.portfolio-shell .rating-block .portfolio-section-heading { display: block; width: auto; margin-inline: auto; text-align: center; }
+.portfolio-shell #comments .archive-heading { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+.portfolio-shell #comments .archive-heading .portfolio-section-heading { font-size: clamp(2.2rem,5vw,3.6rem); }
+.portfolio-shell .secondary-archive-tools .portfolio-roast-trigger { background: transparent !important; border-color: var(--rule) !important; color: var(--signal) !important; }
+.portfolio-shell .secondary-archive-tools .portfolio-roast-trigger:hover { border-color: var(--signal) !important; }
+.portfolio-shell .terminal-modal { background: #070707; }
+.portfolio-shell .terminal-modal > div:first-child, .portfolio-shell .terminal-modal > form { background: var(--panel); }
+.portfolio-shell .terminal-modal input { background: transparent; border: 0; }
+
+/* ==========================================================================
+   Music dock: flat panel, live meter driven by the audio analyser.
+   ========================================================================== */
+.portfolio-shell .music-dock { opacity: 1; }
+.portfolio-shell .music-panel {
+  width: 15rem; padding: 1rem; background: var(--panel); border: 1px solid var(--rule);
+  will-change: transform, opacity;
+}
+.portfolio-shell .music-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
+.portfolio-shell .music-panel-title { margin: 0; color: var(--ink-primary); font-size: .78rem; font-weight: 500; }
+.portfolio-shell .music-panel-status { margin: 0; color: var(--ink-muted); font: 500 .6rem var(--font-mono); letter-spacing: .2em; text-transform: uppercase; }
+.portfolio-shell .music-panel-status[data-playing="true"] { color: var(--signal); }
+.portfolio-shell .music-meter { display: flex; align-items: flex-end; gap: 3px; height: 1.75rem; margin-bottom: .9rem; border-bottom: 1px solid var(--rule); }
+.portfolio-shell .music-dock .music-visualizer-bar {
+  display: block; flex: 1; height: 100%; border-radius: 0; background: var(--signal);
+  transform: scaleY(.08); transform-origin: 50% 100%; animation: none !important; will-change: transform;
+}
+.portfolio-shell .music-controls { display: flex; align-items: center; gap: .5rem; }
+.portfolio-shell .music-dock .music-button,
+.portfolio-shell .music-dock .music-toggle {
+  display: grid; place-items: center; flex-shrink: 0; width: 2.25rem; height: 2.25rem; min-width: 0; min-height: 0;
+  border: 1px solid var(--rule); border-radius: 0; background: transparent; color: var(--ink-secondary);
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.portfolio-shell .music-dock .music-button:hover,
+.portfolio-shell .music-dock .music-toggle:hover { color: var(--ink-primary); border-color: var(--ink-muted); }
+.portfolio-shell .music-dock .music-button--primary { color: var(--signal); }
+.portfolio-shell .music-dock .music-toggle { width: 2.5rem; height: 2.5rem; background: var(--panel); }
+.portfolio-shell .music-dock .music-toggle[data-playing="true"] { color: var(--signal); border-color: color-mix(in srgb, var(--signal) 45%, var(--rule)); }
+.portfolio-shell .music-mini-meter { display: flex; align-items: flex-end; gap: 2px; width: 14px; height: 14px; }
+.portfolio-shell .music-volume { flex: 1; min-width: 0; height: 2px; accent-color: var(--signal); cursor: pointer; }
+
+/* ==========================================================================
+   Navbar: full-width flat bar with a hairline; GSAP moves it with the scroll.
+   ========================================================================== */
+.portfolio-shell .editorial-nav,
+.portfolio-shell .editorial-nav:is(.nav-blur,[data-menu-open="true"]) {
+  top: 0; width: 100%; max-width: none; margin-inline: 0;
+  border: 0; border-bottom: 1px solid transparent; border-radius: 0;
+  translate: none !important;
+  transition: background-color .35s ease, border-color .35s ease, padding .45s cubic-bezier(.22,1,.36,1);
+}
+.portfolio-shell .editorial-nav:is(.nav-blur,[data-menu-open="true"]) {
+  background: var(--canvas); border-bottom-color: var(--rule); padding-block: .7rem; backdrop-filter: none;
+}
+.portfolio-shell .editorial-nav .mobile-menu-trigger {
+  width: 2.75rem; height: 2.75rem; border-radius: 0; box-shadow: none;
+  background: transparent; border: 1px solid var(--rule);
+}
+.portfolio-shell .editorial-nav .mobile-menu-trigger::before { content: none; }
+.portfolio-shell .editorial-nav .mobile-menu-trigger:is(:hover,:focus-visible,.is-open) {
+  background: var(--panel); border-color: var(--ink-muted); color: var(--ink-primary); box-shadow: none;
+}
+.portfolio-shell .mobile-menu-line { border-radius: 0; }
+.portfolio-shell .mobile-nav-panel { border-radius: 0 !important; }
+/* The open menu owns the screen; the dock steps out of the way. */
+.portfolio-shell .music-dock { transition: opacity .25s ease, visibility .25s; }
+.portfolio-shell:has(.editorial-nav[data-menu-open="true"]) .music-dock { opacity: 0; visibility: hidden; }

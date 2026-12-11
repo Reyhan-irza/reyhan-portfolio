@@ -168,11 +168,9 @@ export default function PortfolioRatingSection() {
 
   return (
     <section id="portfolio-rating" className="relative px-6 py-16 sm:py-20">
-      <Reveal className="glass mx-auto max-w-3xl rounded-3xl border border-white/10 px-5 py-8 text-center sm:px-8 sm:py-10">
-        <p className="mb-3 text-[10px] font-semibold uppercase tracking-[.2em] text-[#aeb8ff]">
-          Visitor feedback
-        </p>
-        <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+      <Reveal className="rating-block mx-auto max-w-6xl border-y border-white/10 py-10 text-center sm:py-14">
+        <p className="section-kicker mb-4">Visitor feedback</p>
+        <h2 className="portfolio-section-heading text-4xl sm:text-5xl">
           Nilai portofolio ini
         </h2>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#c9d0dc]">
@@ -203,14 +201,14 @@ export default function PortfolioRatingSection() {
                 onFocus={() => setHoverRating(value)}
                 onBlur={() => setHoverRating(null)}
                 onClick={() => void submitRating(value)}
-                className="relative grid h-11 w-11 sm:h-12 sm:w-12 place-items-center rounded-xl text-[#8290ff] transition-colors hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8290ff] disabled:cursor-wait disabled:opacity-60"
+                className="relative grid h-11 w-11 sm:h-12 sm:w-12 place-items-center text-[#8290ff] transition-colors hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8290ff] disabled:cursor-wait disabled:opacity-60"
               >
                 {value === 5 && <span ref={burstRef} aria-hidden="true" className="rating-burst">
                   {Array.from({ length: 12 }, (_, i) => <i key={i} />)}
                 </span>}
                 <Star
                   aria-hidden="true"
-                  className={`h-7 w-7 transition-colors ${active ? "fill-current text-[#aeb8ff]" : "fill-transparent text-[#667085]"}`}
+                  className={`h-7 w-7 transition-colors ${active ?"fill-current text-[#aeb8ff]" : "fill-transparent text-[#667085]"}`}
                 />
               </button>
             );

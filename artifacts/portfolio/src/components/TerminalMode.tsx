@@ -119,7 +119,7 @@ export default function TerminalMode() {
       {/* Trigger */}
       <button
         onClick={() => setOpen(true)}
-         className="portfolio-terminal-trigger fixed bottom-20 right-4 z-[90] w-11 h-11 rounded-xl glass border border-[#a43f2d]/25 flex items-center justify-center text-[#a43f2d] hover:border-[#a43f2d] hover:bg-[#a43f2d]/10 transition-all duration-200 hover:scale-105 active:scale-95"
+         className="portfolio-terminal-trigger fixed bottom-20 right-4 z-[90] w-11 h-11 border border-[#a43f2d]/25 flex items-center justify-center text-[#a43f2d] hover:border-[#a43f2d] hover:bg-[#a43f2d]/10 transition-all duration-200"
         title="Open developer terminal"
         aria-label="Open developer terminal"
       >
@@ -130,28 +130,18 @@ export default function TerminalMode() {
       {/* Modal */}
       {open && viewportPortal(
         <div
-          className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/60"
           onClick={() => setOpen(false)}
         >
           <div
-            className="modal-enter w-full sm:max-w-2xl h-[70vh] sm:h-[75vh] flex flex-col rounded-none sm:rounded-2xl overflow-hidden border border-[rgba(33,31,27,.16)]"
-            style={{ background: "#f3efe6" }}
+            className="modal-enter archive-modal terminal-modal w-full sm:max-w-2xl h-[70vh] sm:h-[75vh] flex flex-col overflow-hidden border border-[rgba(33,31,27,.16)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Title bar */}
             <div
               className="flex items-center gap-2 px-4 py-2.5 border-b border-[rgba(33,31,27,.16)] flex-shrink-0"
-              style={{ background: "#e8e1d4" }}
             >
-              <div className="flex gap-1.5">
-                <button
-                  onClick={() => setOpen(false)}
-                   className="w-3 h-3 rounded-full bg-[#a43f2d] hover:bg-[#843322] transition-colors"
-                />
-                 <div className="w-3 h-3 rounded-full bg-[#6d6a62]/35" />
-                 <div className="w-3 h-3 rounded-full bg-[#6d6a62]/35" />
-              </div>
-               <span className="flex-1 text-center text-[#6d6a62] text-xs font-mono tracking-wide">
+               <span className="flex-1 text-[#6d6a62] text-xs font-mono tracking-wide">
                 reyhan@portfolio — bash
               </span>
               <button
@@ -186,8 +176,7 @@ export default function TerminalMode() {
             <form
               onSubmit={submit}
                className="flex items-center gap-2 px-4 py-3 border-t border-[rgba(33,31,27,.16)] flex-shrink-0"
-               style={{ background: "#e8e1d4" }}
-            >
+             >
                <span className="text-[#a43f2d] font-mono text-[12px] select-none flex-shrink-0">
                 {PROMPT}
               </span>
@@ -202,7 +191,6 @@ export default function TerminalMode() {
                 spellCheck={false}
                 aria-label="Terminal input"
               />
-               <span className="w-px h-3.5 bg-[#a43f2d] animate-pulse" />
             </form>
           </div>
         </div>

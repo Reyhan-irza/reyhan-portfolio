@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { Github, Star, GitFork, ExternalLink, Code2 } from "lucide-react";
-import { SkeletonGitHubCard } from "./SkeletonCard";
+import { Github, Star, GitFork, ArrowUpRight } from "lucide-react";
+import { SkeletonRow } from "./SkeletonCard";
 import Reveal from "./Reveal";
 
 const GITHUB_USERNAME = "Reyhan-irza";
@@ -18,20 +18,6 @@ interface Repo {
   homepage: string | null;
 }
 
-const LANG_COLORS: Record<string, string> = {
-  TypeScript: "bg-[#a43f2d]",
-  JavaScript: "bg-[#a43f2d]",
-  Python:     "bg-[#a43f2d]",
-  Rust:       "bg-[#a43f2d]",
-  Go:         "bg-[#a43f2d]",
-  Java:       "bg-[#a43f2d]",
-  "C++":      "bg-[#a43f2d]",
-  CSS:        "bg-[#a43f2d]",
-  HTML:       "bg-[#a43f2d]",
-  Vue:        "bg-[#a43f2d]",
-  Kotlin:     "bg-[#a43f2d]",
-};
-
 function formatDate(dateStr: string) {
   const d = new Date(dateStr);
   const diff = Date.now() - d.getTime();
@@ -47,60 +33,26 @@ function formatDate(dateStr: string) {
   return `${years} years ago`;
 }
 
-function RepoCard({ repo }: { repo: Repo }) {
-  const langColor = repo.language ? (LANG_COLORS[repo.language] || "bg-[#a43f2d]") : null;
+function RepoRow({ repo, index }: { repo: Repo; index: number }) {
+  const meta = [repo.language, ...repo.topics.slice(0, 2)].filter(Boolean);
 
   return (
-    <a
-      href={repo.html_url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="glass border border-[rgba(33,31,27,.16)] rounded-2xl p-5 flex flex-col gap-3 hover:border-[#a43f2d] hover:-translate-y-1 transition-all duration-300 group"
-    >
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <Code2 className="w-4 h-4 text-[#a43f2d] flex-shrink-0" />
-          <span className="text-[#211f1b] font-semibold text-base truncate group-hover:text-[#a43f2d] transition-colors">
-            {repo.name}
-          </span>
-        </div>
-        <ExternalLink className="w-3.5 h-3.5 text-[#6d6a62] group-hover:text-[#a43f2d] transition-colors flex-shrink-0 mt-0.5" />
-      </div>
-
-      <p className="text-[#6d6a62] text-sm leading-relaxed flex-1 line-clamp-3">
-        {repo.description || "No description provided."}
-      </p>
-
-      {repo.topics.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {repo.topics.slice(0, 3).map((t) => (
-            <span key={t} className="px-2 py-0.5 text-xs rounded-full bg-[#a43f2d]/10 border border-[#a43f2d]/20 text-[#a43f2d]">
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
-
-      <div className="flex items-center gap-4 text-[#6d6a62] text-sm">
-        {repo.language && langColor && (
-          <span className="flex items-center gap-1.5">
-            <span className={`w-2.5 h-2.5 rounded-full ${langColor}`} />
-            {repo.language}
-          </span>
-        )}
-        {repo.stargazers_count > 0 && (
-          <span className="flex items-center gap-1">
-            <Star className="w-3 h-3" /> {repo.stargazers_count}
-          </span>
-        )}
-        {repo.forks_count > 0 && (
-          <span className="flex items-center gap-1">
-            <GitFork className="w-3 h-3" /> {repo.forks_count}
-          </span>
-        )}
-        <span className="ml-auto">{formatDate(repo.updated_at)}</span>
-      </div>
-    </a>
+    <li>
+      <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className="repo-row">
+        <span className="repo-row-index">{String(index + 1).padStart(2, "0")}</span>
+        <span className="repo-row-main">
+          <span className="repo-row-name">{repo.name}</span>
+          {repo.description && <span className="repo-row-description">{repo.description}</span>}
+          {meta.length > 0 && <span className="repo-row-meta">{meta.join("  ·  ")}</span>}
+        </span>
+        <span className="repo-row-side">
+          {repo.stargazers_count > 0 && <span className="inline-flex items-center gap-1"><Star className="h-3 w-3" aria-hidden="true" />{repo.stargazers_count}</span>}
+          {repo.forks_count > 0 && <span className="inline-flex items-center gap-1"><GitFork className="h-3 w-3" aria-hidden="true" />{repo.forks_count}</span>}
+          <span>{formatDate(repo.updated_at)}</span>
+          <ArrowUpRight className="repo-row-arrow h-4 w-4" aria-hidden="true" />
+        </span>
+      </a>
+    </li>
   );
 }
 
@@ -163,9 +115,9 @@ export default function GitHubSection() {
         {/* Repo grid */}
         <div aria-busy={loading}>
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {Array.from({ length: 6 }).map((_, i) => <SkeletonGitHubCard key={i} />)}
-          </div>
+          <ol className="repo-list">
+            {Array.from({ length: 6 }).map((_, i) => <SkeletonRow key={i} />)}
+          </ol>
         ) : error ? (
           <p role="status" className="border border-white/10 px-5 py-6 text-sm text-neutral-400">
             Data GitHub belum bisa dimuat. Tautan profil tetap tersedia di bawah.
@@ -175,8 +127,8 @@ export default function GitHubSection() {
             No public repositories to show.
           </p>
         ) : (
-          <Reveal className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" tall>
-            {repos.map((r) => <RepoCard key={r.id} repo={r} />)}
+          <Reveal as="ol" className="repo-list" tall>
+            {repos.map((r, i) => <RepoRow key={r.id} repo={r} index={i} />)}
           </Reveal>
         )}
         </div>

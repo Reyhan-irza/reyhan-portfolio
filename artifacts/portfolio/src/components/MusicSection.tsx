@@ -126,26 +126,19 @@ export default function MusicSection() {
     <section id="music" className="relative py-24 px-6">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
-        <Reveal>
-          <p className="text-[#8290ff] text-sm font-semibold uppercase tracking-widest mb-3">Music I’m listening to</p>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#f5f7fa] mb-4">
-            Artis <span className="text-[#8290ff]">favorit</span>
-          </h2>
+        <Reveal as="header" className="archive-heading">
+          <div>
+            <p className="section-kicker">Music I’m listening to</p>
+            <h2 className="portfolio-section-heading">Artis <span className="project-heading-accent">favorit</span></h2>
+          </div>
+          <p className="archive-heading-description">Ts Song Still Banger, y&apos;all.</p>
         </Reveal>
-        <div className="rgb-divider w-24 mx-auto mb-6" />
-        <Reveal>
-          <p className="text-[#c9d0dc] max-w-md mx-auto text-base">
-            Ts Song Still Banger,y&apos;all.
-          </p>
-        </Reveal>
-        </div>
 
         {/* Carousel */}
         <div className="relative">
           <button
             onClick={handlePrev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-20 w-10 h-10 rounded-full glass border border-white/10 flex items-center justify-center text-[#c9d0dc] hover:text-white hover:border-[#8290ff]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8290ff] transition-all duration-200 hidden md:flex"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-20 w-10 h-10 border border-white/10 bg-[#111] flex items-center justify-center text-[#c9d0dc] hover:text-white hover:border-[#8290ff]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8290ff] transition-all duration-200 hidden md:flex"
             aria-label="Previous song"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -174,7 +167,7 @@ export default function MusicSection() {
 
           <button
             onClick={handleNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-20 w-10 h-10 rounded-full glass border border-white/10 flex items-center justify-center text-[#c9d0dc] hover:text-white hover:border-[#8290ff]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8290ff] transition-all duration-200 hidden md:flex"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-20 w-10 h-10 border border-white/10 bg-[#111] flex items-center justify-center text-[#c9d0dc] hover:text-white hover:border-[#8290ff]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8290ff] transition-all duration-200 hidden md:flex"
             aria-label="Next song"
           >
             <ChevronRight className="w-5 h-5" />
@@ -233,19 +226,19 @@ function MusicCard({
 
   return (
     <button
-      className={`music-card flex-shrink-0 snap-center w-52 md:w-60 rounded-2xl p-4 glass border transition-all duration-300 text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8290ff] ${
+      className={`music-card flex-shrink-0 snap-center w-52 md:w-60 p-4 border transition-all duration-300 text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8290ff] ${
         isSelected
-          ? "border-[#8290ff]/65 bg-[#101621] shadow-[0_10px_30px_rgba(0,0,0,0.2)]"
+          ? "border-[#8290ff]/65 bg-[#101621]"
           : isActive
-            ? "border-white/20 bg-white/[0.035] scale-[1.02]"
-            : "border-white/10 bg-white/[0.015] hover:border-white/25 hover:bg-white/[0.035] hover:-translate-y-0.5"
+            ? "border-white/20 bg-white/[0.035]"
+            : "border-white/10 bg-white/[0.015] hover:border-white/25 hover:bg-white/[0.035]"
       }`}
       onClick={onClick}
       aria-label={`${isSelected ? "Selected: " : ""}${song.title} by ${song.artist}. Select to play.`}
       aria-pressed={isSelected}
     >
       {/* Cover art */}
-       <div className={`w-full aspect-square rounded-xl mb-4 ${song.color} overflow-hidden relative`}>
+       <div className={`w-full aspect-square mb-4 ${song.color} overflow-hidden relative`}>
         {song.coverUrl && !imgError ? (
           <>
             <img
@@ -283,13 +276,12 @@ function SpotifyEmbed({ song, isSelected, resetKey }: { song: Song; isSelected: 
 
   return (
     <div
-       className={`transition-all duration-300 glass border rounded-2xl overflow-hidden p-1 ${
+       className={`transition-all duration-300 border overflow-hidden p-1 ${
           isSelected ? "border-[#8290ff]/35" : "border-white/10"
       }`}
     >
       <div className="flex items-center gap-2 px-4 py-2 border-b border-[rgba(33,31,27,.16)]">
-         <Music className="w-4 h-4 text-[#8290ff]" />
-         <span className="text-[#c9d0dc] text-xs">Pemutar Spotify</span>
+         <span className="section-kicker">Pemutar Spotify</span>
       </div>
       <iframe
         key={`${song.trackId}-${resetKey}`}
@@ -299,7 +291,7 @@ function SpotifyEmbed({ song, isSelected, resetKey }: { song: Song; isSelected: 
         frameBorder="0"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         loading="lazy"
-        className="rounded-xl block"
+        className="block"
         title={`${song.title} - ${song.artist}`}
       />
     </div>

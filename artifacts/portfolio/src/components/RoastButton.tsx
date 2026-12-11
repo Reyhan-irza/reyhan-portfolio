@@ -41,18 +41,18 @@ export default function RoastButton() {
       {/* Floating button */}
       <button
         onClick={handleOpen}
-          className="portfolio-roast-trigger fixed bottom-6 left-4 z-[90] flex items-center gap-2 px-4 py-2.5 rounded-full glass border border-[#a43f2d]/35 bg-[#a43f2d]/10 text-[#a43f2d] text-sm font-medium hover:bg-[#a43f2d]/20 hover:border-[#a43f2d] hover:scale-105 active:scale-95 transition-all duration-300"
+          className="portfolio-roast-trigger fixed bottom-6 left-4 z-[90] flex items-center gap-2 px-4 py-2.5 border border-[#a43f2d]/35 bg-[#a43f2d]/10 text-[#a43f2d] text-sm font-medium hover:bg-[#a43f2d]/20 hover:border-[#a43f2d] transition-all duration-300"
         title="Roast this website"
         aria-label="Get a light-hearted portfolio roast"
       >
         <Flame className="w-4 h-4" />
-        <span>Roast Me!</span>
+        <span>Roast</span>
       </button>
 
       {/* Modal */}
       {open && viewportPortal(
-        <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" onClick={() => setOpen(false)}>
-         <div className="modal-enter glass border border-[#a43f2d]/30 rounded-3xl p-7 max-w-md w-full relative" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-black/70" onClick={() => setOpen(false)}>
+         <div className="modal-enter archive-modal border border-[#a43f2d]/30 p-7 max-w-md w-full relative" onClick={(e) => e.stopPropagation()}>
              <button className="absolute top-4 right-4 text-[#6d6a62] hover:text-[#211f1b] transition-colors" onClick={() => setOpen(false)}>
               <X className="w-5 h-5" />
             </button>
@@ -61,13 +61,9 @@ export default function RoastButton() {
              <h3 className="text-lg font-bold text-[#a43f2d] mb-1">Roast This Website!</h3>
               <p className="text-[#6d6a62] text-xs mb-5">A light-hearted look at this portfolio.</p>
 
-             <div className="glass border border-[#a43f2d]/20 rounded-xl p-5 min-h-[80px] flex items-center justify-center mb-5">
+             <div className="border border-[#a43f2d]/20 p-5 min-h-[80px] flex items-center justify-center mb-5">
               {loading ? (
-                <div className="flex gap-1">
-                  {[0, 1, 2].map((i) => (
-                   <span key={i} className="w-2 h-2 rounded-full bg-[#a43f2d] animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
-                  ))}
-                </div>
+                <p role="status" className="text-[#6d6a62] text-xs font-mono uppercase tracking-[.2em]">Memuat…</p>
               ) : (
                  <p className="text-[#211f1b] text-sm leading-relaxed text-center">{roast}</p>
               )}
@@ -76,13 +72,13 @@ export default function RoastButton() {
             <div className="flex gap-3">
               <button
                 onClick={getNewRoast}
-                 className="flex-1 py-2.5 rounded-xl border border-[#a43f2d]/30 text-[#a43f2d] text-sm font-medium hover:bg-[#a43f2d]/10 transition-all duration-200 flex items-center justify-center gap-2"
+                 className="flex-1 py-2.5 border border-[#a43f2d]/30 text-[#a43f2d] text-sm font-medium hover:bg-[#a43f2d]/10 transition-all duration-200 flex items-center justify-center gap-2"
               >
                 <Flame className="w-4 h-4" /> Roast lain
               </button>
               <button
                 onClick={() => setOpen(false)}
-                 className="flex-1 py-2.5 rounded-xl glass border border-[rgba(33,31,27,.16)] text-[#6d6a62] text-sm font-medium hover:border-[#a43f2d] hover:text-[#211f1b] transition-all duration-200"
+                 className="flex-1 py-2.5 border border-[rgba(33,31,27,.16)] text-[#6d6a62] text-sm font-medium hover:border-[#a43f2d] hover:text-[#211f1b] transition-all duration-200"
               >
                  Close
               </button>
