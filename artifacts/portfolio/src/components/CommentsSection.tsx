@@ -1,8 +1,7 @@
 import { scrollElementIntoView } from "../lib/scroll";
 import { useState, useEffect, useRef } from "react";
 import {
-  MessageSquare, Send, User, Search, SlidersHorizontal,
-  ChevronLeft, ChevronRight, BadgeCheck, Loader2,
+  Search, SlidersHorizontal, ChevronLeft, ChevronRight, Loader2,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import Reveal from "./Reveal";
@@ -161,33 +160,25 @@ export default function CommentsSection() {
       <div className="max-w-3xl mx-auto">
 
         {/* HEADER */}
-        <div className="mb-8 text-center sm:mb-12">
-        <Reveal>
-          <p className="text-[#a43f2d] text-sm font-semibold uppercase tracking-widest mb-3">
-            COMMENTS
-          </p>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#211f1b] mb-4">
-            Tinggalkan pesan untuk <span className="text-[#a43f2d]">Reyhan</span>
-          </h2>
+        <Reveal as="header" className="archive-heading">
+          <div>
+            <p className="section-kicker">Comments</p>
+            <h2 className="portfolio-section-heading">Tinggalkan pesan untuk <span className="project-heading-accent">Reyhan</span></h2>
+          </div>
+          <p className="archive-heading-description">Terima kasih sudah berkunjung.</p>
         </Reveal>
-        <div className="rgb-divider w-24 mx-auto mb-5" />
-        <Reveal>
-          <p className="text-[#6d6a62] max-w-md mx-auto text-base">Terima kasih sudah berkunjung.</p>
-        </Reveal>
-        </div>
 
         {/* FORM */}
-        <Reveal className="glass neon-border mb-8 rounded-2xl p-4 sm:p-6">
+        <Reveal className="mb-10 pt-8">
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
                <label htmlFor="comment-name" className="block text-[#6d6a62] text-xs font-medium mb-1.5 uppercase tracking-wide">Nama</label>
               <div className="relative">
-                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6d6a62]" />
                 <input
                   id="comment-name"
                   value={name}
                   onChange={(e) => { setName(e.target.value); if (error) setError(""); }}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl glass border border-[rgba(33,31,27,.16)] text-[#211f1b] text-sm placeholder:text-[#6d6a62] focus:border-[#a43f2d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a43f2d] transition-all"
+                  className="w-full px-4 py-3 border border-[rgba(33,31,27,.16)] text-[#211f1b] text-sm placeholder:text-[#6d6a62] focus:border-[#a43f2d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a43f2d] transition-all"
                   placeholder="Masukkan nama Anda..."
                   maxLength={50}
                   disabled={submitting}
@@ -198,13 +189,12 @@ export default function CommentsSection() {
             <div>
                <label htmlFor="comment-message" className="block text-[#6d6a62] text-xs font-medium mb-1.5 uppercase tracking-wide">Pesan</label>
               <div className="relative">
-                <MessageSquare className="absolute left-3.5 top-3.5 w-4 h-4 text-[#6d6a62]" />
                 <textarea
                   id="comment-message"
                   value={message}
                   onChange={(e) => { setMessage(e.target.value); if (error) setError(""); }}
                   rows={3}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl glass border border-[rgba(33,31,27,.16)] text-[#211f1b] text-sm placeholder:text-[#6d6a62] focus:border-[#a43f2d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a43f2d] transition-all resize-none"
+                  className="w-full px-4 py-3 border border-[rgba(33,31,27,.16)] text-[#211f1b] text-sm placeholder:text-[#6d6a62] focus:border-[#a43f2d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a43f2d] transition-all resize-none"
                   placeholder="Tulis pesan untuk Reyhan..."
                   maxLength={500}
                   disabled={submitting}
@@ -213,15 +203,15 @@ export default function CommentsSection() {
               <p className="text-right text-[#6d6a62] text-[10px] mt-1">{message.length}/500</p>
             </div>
 
-            {error   && <p role="status" className="text-[#a43f2d] text-xs bg-[#a43f2d]/10 border border-[#a43f2d]/20 rounded-lg px-3 py-2">{error}</p>}
-            {success && <p role="status" className="text-[#a43f2d] text-xs bg-[#a43f2d]/10 border border-[#a43f2d]/20 rounded-lg px-3 py-2">Komentar berhasil dikirim.</p>}
+            {error   && <p role="status" className="text-[#a43f2d] text-xs bg-[#a43f2d]/10 border border-[#a43f2d]/20 px-3 py-2">{error}</p>}
+            {success && <p role="status" className="text-[#a43f2d] text-xs bg-[#a43f2d]/10 border border-[#a43f2d]/20 px-3 py-2">Komentar berhasil dikirim.</p>}
 
             <button
               type="submit"
               disabled={submitting}
-              className="btn-neon w-full py-3 rounded-xl min-h-11 text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="archive-submit w-full py-3 min-h-11 text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+              {submitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
               {submitting ? "Mengirim..." : "Kirim Komentar"}
             </button>
           </form>
@@ -236,10 +226,10 @@ export default function CommentsSection() {
                 value={search}
                 onChange={(e) => { setSearch(e.target.value); setPage(1); }}
                 placeholder="Search names or comments..."
-                 className="w-full pl-10 pr-4 py-2.5 rounded-xl glass border border-[rgba(33,31,27,.16)] text-[#211f1b] text-sm placeholder:text-[#6d6a62] focus:outline-none focus:border-[#a43f2d] transition-all"
+                 className="w-full pl-10 pr-4 py-2.5 border border-[rgba(33,31,27,.16)] text-[#211f1b] text-sm placeholder:text-[#6d6a62] focus:outline-none focus:border-[#a43f2d] transition-all"
               />
             </div>
-            <div className="flex items-center gap-2 glass border border-[rgba(33,31,27,.16)] rounded-xl px-3.5 py-2.5">
+            <div className="flex items-center gap-2 border border-[rgba(33,31,27,.16)] px-3.5 py-2.5">
                <SlidersHorizontal className="w-3.5 h-3.5 text-[#6d6a62]" />
               <select
                 value={sort}
@@ -259,7 +249,7 @@ export default function CommentsSection() {
         )}
 
         {/* LIST */}
-        <Reveal innerRef={listRef} className="flex flex-col gap-3" tall
+        <Reveal innerRef={listRef} className="flex flex-col border-t border-[rgba(33,31,27,.16)]" tall
           aria-busy={dataLoading}
         >
           {dataLoading ? (
@@ -277,10 +267,10 @@ export default function CommentsSection() {
           ) : paginated.map((c) => {
             const cReplies = getReplies(c.id);
             return (
-              <div key={c.id} className={`glass border rounded-xl p-4 hover:border-[#a43f2d] transition-colors ${c.pinned ? "border-[#a43f2d]" : "border-[rgba(33,31,27,.16)]"}`}>
+              <div key={c.id} className="border-b border-[rgba(33,31,27,.16)] py-5">
                 {c.pinned && (
                   <div className="flex items-center gap-1.5 mb-2">
-                    <span className="text-[9px] text-[#a43f2d] bg-[#a43f2d]/10 px-2 py-0.5 rounded-full border border-[#a43f2d]/20 uppercase font-bold tracking-wider">Disematkan</span>
+                    <span className="section-kicker text-[#a43f2d]">Disematkan</span>
                   </div>
                 )}
                 <div className="flex gap-3">
@@ -300,16 +290,14 @@ export default function CommentsSection() {
                 {cReplies.length > 0 && (
                   <div className="mt-3 ml-12 space-y-2">
                     {cReplies.map((r) => (
-                      <div key={r.id} className="flex gap-2.5 bg-[#a43f2d]/5 border border-[#a43f2d]/15 rounded-xl p-3">
+                      <div key={r.id} className="flex gap-2.5 border-l border-[#a43f2d]/40 pl-4">
                         <div className="w-7 h-7 rounded-full overflow-hidden border border-[rgba(33,31,27,.16)] flex-shrink-0">
                           <img src="/profile.jpg" alt="Pengembang" className="w-full h-full object-cover" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1 flex-wrap">
                             <span className="text-[#a43f2d] font-semibold text-xs">{r.admin_name || "Pengembang"}</span>
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#a43f2d]/10 border border-[#a43f2d]/20 text-[9px] font-bold text-[#a43f2d] uppercase tracking-wider">
-                              <BadgeCheck className="w-2.5 h-2.5" /> DEVELOPER
-                            </span>
+                            <span className="text-[9px] text-[#6d6a62] uppercase tracking-[.24em]">Developer</span>
                             <span className="text-[#6d6a62] text-[10px]">{formatTime(r.created_at)}</span>
                           </div>
                           <p className="text-[#6d6a62] text-sm leading-relaxed">{r.reply_text}</p>
@@ -330,7 +318,7 @@ export default function CommentsSection() {
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
               aria-label="Halaman komentar sebelumnya"
-              className="w-11 h-11 rounded-xl glass border border-[rgba(33,31,27,.16)] flex items-center justify-center text-[#6d6a62] hover:text-[#211f1b] hover:border-[#a43f2d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a43f2d] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+              className="w-11 h-11 border border-[rgba(33,31,27,.16)] flex items-center justify-center text-[#6d6a62] hover:text-[#211f1b] hover:border-[#a43f2d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a43f2d] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -344,7 +332,7 @@ export default function CommentsSection() {
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
               aria-label="Halaman komentar berikutnya"
-              className="w-11 h-11 rounded-xl glass border border-[rgba(33,31,27,.16)] flex items-center justify-center text-[#6d6a62] hover:text-[#211f1b] hover:border-[#a43f2d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a43f2d] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+              className="w-11 h-11 border border-[rgba(33,31,27,.16)] flex items-center justify-center text-[#6d6a62] hover:text-[#211f1b] hover:border-[#a43f2d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a43f2d] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
             >
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>

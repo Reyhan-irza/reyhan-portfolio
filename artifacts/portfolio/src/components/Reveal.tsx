@@ -7,7 +7,7 @@ type RevealProps = Omit<HTMLAttributes<HTMLElement>, "children" | "onDrag"> & {
   amount?: number;
   media?: boolean;
   tall?: boolean;
-  as?: "div" | "article" | "header" | "section" | "li";
+  as?: "div" | "article" | "header" | "section" | "li" | "ol";
   staggerIndex?: number;
   mount?: boolean;
   innerRef?: Ref<HTMLDivElement>;

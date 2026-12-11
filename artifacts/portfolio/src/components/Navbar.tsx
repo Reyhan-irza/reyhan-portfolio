@@ -16,7 +16,6 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollingDown, setScrollingDown] = useState(false);
   const [activeHref, setActiveHref] = useState("");
   const hashActiveHref = useRef<string | null>(null);
   const isOpenRef = useRef(isOpen);
@@ -31,20 +30,62 @@ export default function Navbar() {
   const previouslyOpen = useRef(false);
 
   useEffect(() => {
-    let previous = getPageScroll();
     const trigger = ScrollTrigger.create({ start: 0, end: "max",
-      onUpdate: () => {
-        const position = getPageScroll();
-        if (position < 100 || Math.abs(position - previous) >= 10) {
-          setScrollingDown(position >= 100 && position > previous);
-          previous = position;
-        }
-        setScrolled(position > 32);
-      },
+      onUpdate: () => setScrolled(getPageScroll() > 32),
       onRefresh: () => setScrolled(getPageScroll() > 32),
     });
     setScrolled(getPageScroll() > 32);
     return () => trigger.kill();
+  }, []);
+
+  /* The bar travels with the scroll: it slides up as far as the reader scrolls down,
+     comes back as soon as they scroll up, and settles fully open or closed when the
+     scroll stops. Near the top, with the menu open or with focus inside, it stays put. */
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const pose = { y: 0 };
+      const setY = gsap.quickSetter(nav, "y", "px");
+      let last = getPageScroll();
+      let settle: gsap.core.Tween | null = null;
+      const travel = () => nav.offsetHeight + 12;
+      const pinned = (position: number) => position < 100 || isOpenRef.current || nav.matches(":focus-within");
+      const glideTo = (y: number, duration: number) => {
+        settle?.kill();
+        settle = gsap.to(pose, { y, duration, ease: "power3.out", onUpdate: () => setY(pose.y) });
+      };
+      const follow = () => {
+        const position = getPageScroll();
+        const delta = position - last;
+        last = position;
+        if (pinned(position)) {
+          if (pose.y !== 0 && !settle?.isActive()) glideTo(0, .45);
+          return;
+        }
+        settle?.kill();
+        pose.y = gsap.utils.clamp(-travel(), 0, pose.y - delta);
+        setY(pose.y);
+      };
+      const snap = () => {
+        if (pinned(getPageScroll())) return glideTo(0, .45);
+        const hidden = -travel();
+        glideTo(pose.y < hidden / 2 ? hidden : 0, .38);
+      };
+      const reveal = () => glideTo(0, .35);
+      const trigger = ScrollTrigger.create({ start: 0, end: "max", onUpdate: follow });
+      ScrollTrigger.addEventListener("scrollEnd", snap);
+      nav.addEventListener("focusin", reveal);
+      return () => {
+        trigger.kill();
+        settle?.kill();
+        ScrollTrigger.removeEventListener("scrollEnd", snap);
+        nav.removeEventListener("focusin", reveal);
+        gsap.set(nav, { clearProps: "transform" });
+      };
+    });
+    return () => media.revert();
   }, []);
 
   useEffect(() => {
@@ -233,10 +274,10 @@ export default function Navbar() {
             .set(panel, { display: "flex" })
             .fromTo(panel, desktop
               ? { "--curtain-edge": "-36%", "--curtain-bend": "0%" }
-              : { xPercent: 100, borderTopLeftRadius: 150, borderBottomLeftRadius: 150 },
+              : { xPercent: 100 },
             desktop
               ? { "--curtain-edge": "100%", duration: 1.12, ease: "power3.inOut" }
-              : { xPercent: 0, borderTopLeftRadius: 14, borderBottomLeftRadius: 14, duration: SCENE.menu, ease: SCENE.curtainEase })
+              : { xPercent: 0, duration: SCENE.menu, ease: SCENE.curtainEase })
             .fromTo(targets, { yPercent: 110, rotation: 3, transformOrigin: "0% 100%" }, {
               yPercent: 0, rotation: 0, duration: SCENE.detail, stagger: SCENE.menuStagger, ease: SCENE.ease,
             }, .24)
@@ -284,7 +325,6 @@ export default function Navbar() {
       <nav
         ref={navRef}
         data-menu-open={isOpen}
-        data-scroll-away={scrollingDown && !isOpen}
         onClick={(event) => {
           const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
           if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
@@ -339,7 +379,7 @@ export default function Navbar() {
         aria-labelledby="mobile-navigation-title"
         aria-label="Portfolio navigation"
         aria-hidden={!isOpen}
-        className="mobile-nav-panel fixed inset-0 z-[49] flex w-full flex-col border-white/10 bg-[#090d14] px-7 pb-8 pt-28 shadow-2xl"
+        className="mobile-nav-panel fixed inset-0 z-[49] flex w-full flex-col border-white/10 bg-[#090d14] px-7 pb-8 pt-28"
         style={{ display: "none" } as CSSProperties}
         inert={!isOpen}
       >
