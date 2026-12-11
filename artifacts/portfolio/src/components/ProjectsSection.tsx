@@ -54,7 +54,7 @@ const projects = [
     type: "Personal portfolio",
     description:
       "Portofolio personal yang merangkum karya dan eksperimen saya seputar WhatsApp.",
-    live: "https://reyhan-watsap-portfolio.vercel.app",
+    live: "https://www.vierlykirk.my.id/",
     github: "https://github.com/Reyhan-irza/reyhan-portfolio",
     tech: ["React", "TypeScript", "Tailwind CSS", "Supabase"],
     preview: {

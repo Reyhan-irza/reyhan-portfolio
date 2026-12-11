@@ -16,7 +16,7 @@ const projects = [
   {
     title: "Reyhan WhatsApp Portfolio",
     description: "A personal portfolio built around my WhatsApp-related work and experiments.",
-    live: "https://reyhan-watsap-portfolio.vercel.app",
+    live: "https://www.vierlykirk.my.id/",
     source: "https://github.com/Reyhan-irza/reyhan-portfolio",
   },
 ];
