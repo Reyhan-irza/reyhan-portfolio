@@ -2,7 +2,7 @@
 -- This does not grant anonymous update or delete access.
 begin;
 
-grant insert on table public.comments to anon;
+grant insert (username, message) on table public.comments to anon;
 
 do $comments_sequence$
 declare

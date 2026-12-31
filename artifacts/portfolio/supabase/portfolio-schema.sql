@@ -37,7 +37,7 @@ $create_comments$;
 
 -- Public visitors may submit a comment, but cannot edit or delete comments.
 -- Existing SELECT and admin policies are left untouched.
-grant insert on table public.comments to anon;
+grant insert (username, message) on table public.comments to anon;
 
 do $comments_sequence$
 declare
