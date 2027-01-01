@@ -31,6 +31,15 @@ export async function loginAdmin(username: string, password: string): Promise<bo
   }
 }
 
+/** The name replies are signed with. */
+export function adminName(): string {
+  try {
+    return JSON.parse(sessionStorage.getItem(SESSION_KEY) ?? "{}").username || "Developer";
+  } catch {
+    return "Developer";
+  }
+}
+
 export function logoutAdmin(): void {
   sessionStorage.removeItem(SESSION_KEY);
 }

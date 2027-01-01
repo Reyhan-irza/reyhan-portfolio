@@ -1,0 +1,67 @@
+/* Perjalanan: a game on a console. The road is a canvas, and every letter over it is set in the same large pixels (--u). */
+.journey-stage { --u: var(--unit, 3px); position: relative; box-sizing: border-box; height: calc(100svh + var(--chin)); padding-bottom: calc(var(--chin) + var(--bar)); overflow: clip; background: #5c94fc; color: #fcfcfc; font: 400 calc(var(--u) * 8)/calc(var(--u) * 11) var(--lcd); }
+.journey-stage :is(h2, h3, p) { margin: 0; }
+.journey-road { position: absolute; inset: 0; }
+.journey-road canvas { position: absolute; bottom: 0; left: 0; image-rendering: pixelated; touch-action: manipulation; }
+
+/* The title screen: the name of the game in the sky, gone with the first step. */
+.journey-title { position: absolute; z-index: 2; top: calc(var(--u) * 42); left: 0; right: 0; text-align: center; pointer-events: none; transition: transform .4s steps(8), visibility 0s .4s; }
+.journey-title h2 { position: relative; font-size: calc(var(--u) * 24); line-height: calc(var(--u) * 26); color: #fce0a8; }
+/* Four copies behind the letters: a black rim, and a thick side in red. */
+.journey-title h2 { text-shadow: var(--u) 0 #000, calc(var(--u) * -1) 0 #000, 0 var(--u) #000, 0 calc(var(--u) * -1) #000, var(--u) var(--u) #000, calc(var(--u) * -1) var(--u) #000, calc(var(--u) * 2) calc(var(--u) * 2) #d82800, calc(var(--u) * 3) calc(var(--u) * 3) #d82800, calc(var(--u) * 4) calc(var(--u) * 4) #000; }
+.journey-title p { margin-top: calc(var(--u) * 6); text-shadow: var(--u) var(--u) #000; animation: prompt 1.1s steps(1) infinite; }
+@keyframes prompt { 55% { visibility: hidden; } }
+.journey[data-started] .journey-title { transform: translateY(-50svh); visibility: hidden; }
+
+/* The black bar with the score. */
+.journey-hud { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0 calc(var(--u) * 6); padding: 0 calc(var(--u) * 6); background: #000; white-space: nowrap; }
+.journey-hud b { font-weight: 400; color: #f8b800; }
+.journey-levels { display: flex; gap: calc(var(--u) * 2); }
+.journey-levels button { position: relative; min-height: calc(var(--u) * 15); padding: 0 calc(var(--u) * 3) 0 calc(var(--u) * 8); border: 0; background: none; color: #bcbcbc; }
+.journey-levels button:hover { color: #fcfcfc; }
+.journey-levels button[aria-pressed="true"] { color: #fcfcfc; }
+/* The green arrow of the menu on every cartridge with seventy-six games. */
+.journey-levels button[aria-pressed="true"]::before { content: ""; position: absolute; top: 50%; left: calc(var(--u) * 2); width: calc(var(--u) * 4); height: calc(var(--u) * 7); margin-top: calc(var(--u) * -4); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7' shape-rendering='crispEdges'%3E%3Cpath fill='%2300e000' d='M0 0h1v1h1v1h1v1h1v1H3v1H2v1H1v1H0z'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.portfolio-shell .journey-levels button:focus-visible { outline: var(--u) solid #f8b800; outline-offset: calc(var(--u) * -2); }
+
+/* The text box of an old role-playing game: white on black, with its corners cut by one pixel. */
+.journey-log { margin: 0; padding: 0; list-style: none; }
+.journey-log > li, .journey-note { box-sizing: border-box; border: 0 solid #000; background: #000; color: #fcfcfc; box-shadow: 0 0 0 var(--u) #fcfcfc, calc(var(--u) * 2) 0 #000, calc(var(--u) * -2) 0 #000, 0 calc(var(--u) * 2) #000, 0 calc(var(--u) * -2) #000; }
+.journey-log > li { position: absolute; z-index: 3; top: calc(var(--u) * 21); left: 50%; width: min(100vw - var(--u) * 12, var(--u) * 232); translate: -50% 0; padding: calc(var(--u) * 5) calc(var(--u) * 7) calc(var(--u) * 5); visibility: hidden; clip-path: inset(49% -2%); transition: clip-path .2s steps(5), visibility 0s .2s; pointer-events: none; }
+.journey[data-started]:not([data-covered]) .journey-log > li[data-on] { visibility: visible; clip-path: inset(-6% -2%); transition: clip-path .24s steps(6) .12s, visibility 0s .12s; }
+.journey-log h3 { display: inline; color: #f8b800; }
+.journey-log .journey-when { float: right; color: #3cbcfc; }
+.journey-log ul { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+.journey-note { position: absolute; z-index: 3; bottom: calc(var(--chin) + var(--bar) + var(--u) * 104); left: 0; width: max-content; max-width: min(var(--u) * 130, 100vw - var(--u) * 10); padding: calc(var(--u) * 4) calc(var(--u) * 6); visibility: hidden; pointer-events: none; }
+.journey-note[data-on] { visibility: visible; }
+
+/* The red button of the pad. */
+.journey-jump { position: absolute; z-index: 3; right: calc(var(--u) * 6); bottom: calc(var(--chin) + var(--bar) + var(--u) * 2); display: flex; align-items: center; gap: calc(var(--u) * 4); min-height: calc(var(--u) * 24); padding: 0 calc(var(--u) * 2); border: 0; background: none; color: #fcfcfc; text-shadow: var(--u) var(--u) #000; touch-action: manipulation; }
+.journey-jump::after { content: ""; width: calc(var(--u) * 20); height: calc(var(--u) * 20); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath d='M7 0h6v1h2v1h2v1h1v2h1v2h1v6h-1v2h-1v2h-1v1h-2v1h-2v1H7v-1H5v-1H3v-1H2v-2H1v-2H0V7h1V5h1V3h1V2h2V1h2z'/%3E%3Cpath fill='%23a81000' d='M7 1h6v1h2v1h2v2h1v2h1v6h-1v2h-1v2h-2v1h-2v1H7v-1H5v-1H3v-2H2v-2H1V7h1V5h1V3h2V2h2z'/%3E%3Cpath fill='%23f83800' d='M7 1h6v1h2v1h2v2h1v2h1v3h-1v2h-1v2h-2v1h-2v1H7v-1H5v-1H3v-2H2v-2H1V7h1V5h1V3h2V2h2z'/%3E%3Cpath fill='%23fcbcb0' d='M7 2h5v1H7v1H5v1H4V4h1V3h2z'/%3E%3Cpath fill='%23fcfcfc' d='M9 5h2v1h1v2h1v5h-2v-2H9v2H7V8h1V6h1zm0 3v1h2V8z'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.journey-jump:active { translate: 0 var(--u); }
+.portfolio-shell .journey-jump:focus-visible { outline: var(--u) solid #fcfcfc; outline-offset: 0; }
+
+html[data-screen="wide"] .journey-hud { padding-left: 9.5rem; }
+html:not([data-screen="wide"]) {
+  .journey-hud { flex-wrap: wrap; padding: calc(var(--u) * 2) calc(var(--u) * 5) 0; }
+  .journey-levels { order: 3; flex: 1 0 100%; justify-content: space-between; margin-inline: calc(var(--u) * -3); gap: 0; }
+  .journey-levels button { min-height: calc(var(--u) * 20); }
+  .journey-title { top: calc(var(--u) * 54); }
+  .journey-title h2 { max-width: calc(var(--u) * 176); margin-inline: auto; }
+  .journey-log > li { top: calc(var(--u) * 40); }
+}
+
+/* Without the walk: a picture of the road, then every school year in a row. */
+@media (prefers-reduced-motion: reduce), (max-height: 439px) {
+  .journey-stage { --u: var(--px); height: auto; padding: 3rem 0 calc(var(--bar) + 2rem); font: inherit; }
+  .journey-stage :is(.journey-hud, .journey-note, .journey-jump, .journey-title p) { display: none; }
+  .portfolio-shell .journey-title { position: static; }
+  .journey-road { position: relative; inset: auto; height: 450px; margin-top: 2rem; overflow: hidden; }
+  .journey-road canvas { cursor: default; }
+  .journey-log { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; max-width: 80rem; margin: 2rem auto 0; padding-inline: 1rem; }
+  .journey-log > li { position: static; width: auto; translate: none; visibility: visible; clip-path: none; }
+  .journey-log h3 { display: block; font-weight: 700; }
+  .journey-log .journey-when { float: none; }
+  .journey-log ul { position: static; width: auto; height: auto; clip-path: none; margin: .5rem 0 0; padding: 0; list-style: none; color: #58d854; }
+  @media (max-width: 700px) { .journey-road { height: 300px; } }
+}

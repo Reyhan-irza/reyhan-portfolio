@@ -1,65 +1,16 @@
-import { mockServices } from "./helpers/services.mjs";
 import assert from "node:assert/strict";
-import { execFileSync, spawn } from "node:child_process";
-import { createServer } from "node:net";
-import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { fileURLToPath } from "node:url";
 import { after, test } from "node:test";
-import { chromium } from "playwright-core";
+import { mockServices } from "./helpers/services.mjs";
+import { openSite } from "./helpers/site.mjs";
 
-const portfolioRoot = fileURLToPath(new URL("..", import.meta.url));
-let viteProcess;
-let browser;
-
-after(async () => {
-  await browser?.close();
-  if (viteProcess && viteProcess.exitCode === null) {
-    viteProcess.kill("SIGTERM");
-    await new Promise((resolve) => viteProcess.once("exit", resolve));
-  }
-});
-
-async function findOpenPort() {
-  const server = createServer();
-  await new Promise((resolve, reject) => {
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", resolve);
-  });
-  const { port } = server.address();
-  await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
-  return port;
-}
-
-function findChromium() {
-  if (process.env.CHROMIUM_PATH) return process.env.CHROMIUM_PATH;
-  try {
-    return execFileSync("which", ["chromium"], { encoding: "utf8" }).trim();
-  } catch {
-    throw new Error("Chromium was not found. Set CHROMIUM_PATH to a Chromium executable.");
-  }
-}
-
-async function waitForServer(url, processOutput) {
-  const deadline = Date.now() + 20_000;
-  while (Date.now() < deadline) {
-    if (viteProcess.exitCode !== null) {
-      throw new Error(`Vite exited before becoming ready:\n${processOutput()}`);
-    }
-    try {
-      const response = await fetch(url);
-      if (response.ok) return;
-    } catch {
-      // The server is still starting.
-    }
-    await delay(100);
-  }
-  throw new Error(`Vite did not become ready at ${url}:\n${processOutput()}`);
-}
+let site;
+after(() => site?.close());
 
 async function createTrackedPage(viewport, options = {}) {
-  const context = await browser.newContext({
+  const context = await site.browser.newContext({
     viewport,
+    deviceScaleFactor: 2,
     isMobile: true,
     hasTouch: true,
     reducedMotion: options.reducedMotion ?? "no-preference",
@@ -69,7 +20,6 @@ async function createTrackedPage(viewport, options = {}) {
   const pageErrors = [];
   const consoleErrors = [];
   const failedRequests = [];
-  const cancelledRequests = [];
   const httpErrors = [];
   const introAssetFailures = [];
 
@@ -81,22 +31,24 @@ async function createTrackedPage(viewport, options = {}) {
     const failure = request.failure()?.errorText ?? "unknown";
     const url = new URL(request.url());
     const item = { origin: url.origin, path: url.pathname, failure };
-    if (failure === "net::ERR_ABORTED") cancelledRequests.push(item);
-    else failedRequests.push(item);
-    if ((url.pathname.includes("/brand/rv-") || url.pathname.includes("/brand/cinematic/"))) introAssetFailures.push(item);
+    // Leaving a page cancels what it was still loading.
+    if (failure !== "net::ERR_ABORTED") failedRequests.push(item);
+    if (url.pathname.includes("/brand/cinematic/")) introAssetFailures.push(item);
   });
   page.on("response", (response) => {
     if (response.status() >= 400) {
       const url = new URL(response.url());
       const error = { status: response.status(), origin: url.origin, path: url.pathname };
       httpErrors.push(error);
-      if ((url.pathname.includes("/brand/rv-") || url.pathname.includes("/brand/cinematic/"))) introAssetFailures.push(error);
+      if (url.pathname.includes("/brand/cinematic/")) introAssetFailures.push(error);
     }
   });
   await page.addInitScript(() => {
-    window.__introTiming = { start: null, end: null };
+    window.__introTiming = { start: null, rest: null, tap: null, end: null };
+    document.addEventListener("click", (event) => { if (event.target.closest?.(".rv-intro")) window.__introTiming.tap ??= performance.now(); }, true);
     const updateTiming = () => {
       const mounted = Boolean(document.querySelector(".rv-intro"));
+      if (mounted && window.__introTiming.rest === null && document.querySelector(".rv-intro-continue")) window.__introTiming.rest = performance.now();
       if (mounted && window.__introTiming.start === null) {
         window.__introTiming.start = performance.now();
       } else if (!mounted && window.__introTiming.start !== null && window.__introTiming.end === null) {
@@ -119,14 +71,13 @@ async function createTrackedPage(viewport, options = {}) {
     pageErrors,
     consoleErrors,
     failedRequests,
-    cancelledRequests,
     httpErrors,
     introAssetFailures,
   };
 }
 
 async function waitForIntroCompletion(page, timeout = 7_000) {
-  const go = page.getByRole("button", { name: "KETUK DIMANA SAJA UNTUK LANJUT" });
+  const go = page.getByRole("button", { name: "Ketuk di mana saja untuk lanjut" });
   await go.waitFor({ timeout });
   assert.equal(await page.locator("#main-content").getAttribute("inert"), "");
   await go.click();
@@ -220,76 +171,17 @@ async function assertNoOverflow(page, width) {
   );
 }
 
-async function assertClean(pageState, testContext) {
+function assertClean(pageState) {
   assert.deepEqual(pageState.pageErrors, [], `JavaScript errors: ${pageState.pageErrors.join("; ")}`);
-  const isUnrelatedDataServiceError = (error) =>
-    (error.status === 401 && error.path.endsWith("/rest/v1/visitors"))
-    || (
-      error.status === 403
-      && error.origin === "https://api.github.com"
-      && error.path.startsWith("/users/Reyhan-irza")
-    );
-  const unrelatedDataServiceErrors = pageState.httpErrors.filter(isUnrelatedDataServiceError);
-  const unexpectedHttpErrors = pageState.httpErrors.filter((error) => !isUnrelatedDataServiceError(error));
-  assert.deepEqual(
-    unexpectedHttpErrors,
-    [],
-    `Unexpected HTTP errors: ${JSON.stringify(unexpectedHttpErrors)}`,
-  );
-  const unexpectedConsoleErrors = pageState.consoleErrors.filter(
-    (message) => {
-      const status = Number(message.match(/status of (\d+)/)?.[1]);
-      return !unrelatedDataServiceErrors.some((error) => error.status === status);
-    },
-  );
-  assert.deepEqual(
-    unexpectedConsoleErrors,
-    [],
-    `Unexpected console errors: ${unexpectedConsoleErrors.join("; ")}`,
-  );
-  assert.deepEqual(
-    pageState.failedRequests,
-    [],
-    `Unexpected failed requests: ${JSON.stringify(pageState.failedRequests)}`,
-  );
+  assert.deepEqual(pageState.httpErrors, [], `Unexpected HTTP errors: ${JSON.stringify(pageState.httpErrors)}`);
+  assert.deepEqual(pageState.consoleErrors, [], `Unexpected console errors: ${pageState.consoleErrors.join("; ")}`);
+  assert.deepEqual(pageState.failedRequests, [], `Unexpected failed requests: ${JSON.stringify(pageState.failedRequests)}`);
   assert.deepEqual(pageState.introAssetFailures, [], `Intro asset failures: ${JSON.stringify(pageState.introAssetFailures)}`);
-  const visitorTelemetryCancels = pageState.cancelledRequests.filter(
-    (request) => request.path.endsWith("/rest/v1/visitors"),
-  );
-  if (unrelatedDataServiceErrors.length > 0 || visitorTelemetryCancels.length > 0) {
-    testContext.diagnostic(
-      `Unrelated data-service network results: ${unrelatedDataServiceErrors.map((error) => `${error.status} ${new URL(error.origin).hostname}${error.path}`).join(", ") || "none"}; ${visitorTelemetryCancels.length} visitor-request cancellation(s).`,
-    );
-  }
 }
 
 test("mobile intro pacing, accessibility, visibility, and re-entry", { timeout: 150_000 }, async (t) => {
-  const port = process.env.PORTFOLIO_BUILD_DIRECTORY ? 0 : await findOpenPort();
-  const baseUrl = process.env.PORTFOLIO_BUILD_DIRECTORY ? "http://localhost:4173" : `http://127.0.0.1:${port}`;
-  const vitePath = path.join(portfolioRoot, "node_modules/vite/bin/vite.js");
-  const viteEnv = { ...process.env, PORT: String(port), BASE_PATH: "/" };
-  delete viteEnv.REPL_ID;
-  let output = "";
-  if (!process.env.PORTFOLIO_BUILD_DIRECTORY) {
-  viteProcess = spawn(process.execPath, [
-    vitePath,
-    "--config",
-    path.join(portfolioRoot, "vite.config.ts"),
-    "--host",
-    "127.0.0.1",
-    "--port",
-    String(port),
-    "--strictPort",
-  ], { cwd: portfolioRoot, env: viteEnv, stdio: ["ignore", "pipe", "pipe"] });
-  viteProcess.stdout.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
-  viteProcess.stderr.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
-  await waitForServer(baseUrl, () => output);
-  }
-  browser = await chromium.launch({
-    executablePath: findChromium(),
-    headless: true,
-    args: ["--no-sandbox"],
-  });
+  site = await openSite();
+  const { baseUrl } = site;
 
   for (const viewport of [
     { width: 390, height: 844 },
@@ -313,6 +205,7 @@ test("mobile intro pacing, accessibility, visibility, and re-entry", { timeout: 
         assert.equal(mobileStyles.clipPath, "none", "Mobile exit should not animate a full-screen clip path");
         assert.equal(mobileStyles.rootTransform, "none", "Only the overlay opacity should own the root transition");
         assert.ok(mobileStyles.copyFilters.every((filter) => filter === "none"), "Mobile copy should not use blur filters");
+        assertCopyFitsViewport(await waitForVisibleIntroCopySnapshot(state.page), `${viewport.width}px`);
 
         const duration = await waitForIntroCompletion(state.page);
         caseContext.diagnostic(`Intro visible time: ${Math.round(duration)}ms.`);
@@ -326,7 +219,7 @@ test("mobile intro pacing, accessibility, visibility, and re-entry", { timeout: 
         );
         assert.notEqual(await state.page.locator("main#main-content").count(), 0);
         assert.equal(await state.page.evaluate(() => document.body.style.overflow), "");
-        await assertClean(state, caseContext);
+        assertClean(state);
       } finally {
         await state.context.close();
       }
@@ -348,13 +241,13 @@ test("mobile intro pacing, accessibility, visibility, and re-entry", { timeout: 
       caseContext.diagnostic(`Intro completed after viewport changes in ${Math.round(duration)}ms.`);
       assert.ok(duration <= 6_500, `Resize should not leave the intro stuck (${Math.round(duration)}ms)`);
       assert.equal(await state.page.evaluate(() => document.body.style.overflow), "");
-      await assertClean(state, caseContext);
+      assertClean(state);
     } finally {
       await state.context.close();
     }
   });
 
-  await t.test("reduced motion bypasses the intro without hiding page content", async (caseContext) => {
+  await t.test("reduced motion bypasses the intro without hiding page content", async () => {
     const state = await createTrackedPage({ width: 390, height: 844 }, { reducedMotion: "reduce" });
     try {
       await state.page.goto(baseUrl, { waitUntil: "domcontentloaded" });
@@ -365,7 +258,7 @@ test("mobile intro pacing, accessibility, visibility, and re-entry", { timeout: 
       );
       assert.equal(await state.page.evaluate(() => document.body.style.overflow), "");
       await assertNoOverflow(state.page, 390);
-      await assertClean(state, caseContext);
+      assertClean(state);
     } finally {
       await state.context.close();
     }
@@ -435,7 +328,7 @@ test("mobile intro pacing, accessibility, visibility, and re-entry", { timeout: 
       caseContext.diagnostic(`Route re-entry intro visible time: ${Math.round(replayDuration)}ms.`);
       assert.ok(replayDuration >= 4_500 && replayDuration <= 6_500);
       await assertNoOverflow(state.page, 390);
-      await assertClean(state, caseContext);
+      assertClean(state);
     } finally {
       await state.context.close();
     }
@@ -466,7 +359,7 @@ test("mobile intro pacing, accessibility, visibility, and re-entry", { timeout: 
       caseContext.diagnostic(`Elapsed wall time including synthetic hidden interval: ${Math.round(duration)}ms.`);
       assert.ok(duration >= 4_500, `Intro should resume rather than jump to completion (${Math.round(duration)}ms)`);
       await assertNoOverflow(state.page, 360);
-      await assertClean(state, caseContext);
+      assertClean(state);
     } finally {
       await state.context.close();
     }
@@ -482,9 +375,13 @@ test("mobile intro pacing, accessibility, visibility, and re-entry", { timeout: 
       const duration = await waitForIntroCompletion(state.page, 10_000);
       caseContext.diagnostic(`Intro visible time at CPU throttling 4x: ${Math.round(duration)}ms.`);
       assert.ok(duration >= 4_500, `Intro ended too quickly under throttling (${Math.round(duration)}ms)`);
-      assert.ok(duration <= 7_000, `Intro did not complete under throttling (${Math.round(duration)}ms)`);
+      // Only the page's own time counts: a slow processor also slows down the search for the button and the press on it.
+      const { start, rest, tap, end } = await state.page.evaluate(() => window.__introTiming), film = rest - start, leave = end - tap;
+      caseContext.diagnostic(`Film ${Math.round(film)}ms, from the tap to the page ${Math.round(leave)}ms.`);
+      assert.ok(film <= 7_000, `The film did not come to rest under throttling (${Math.round(film)}ms)`);
+      assert.ok(leave <= 3_000, `The page did not open after the tap under throttling (${Math.round(leave)}ms)`);
       await assertNoOverflow(state.page, 390);
-      await assertClean(state, caseContext);
+      assertClean(state);
     } finally {
       await session.send("Emulation.setCPUThrottlingRate", { rate: 1 }).catch(() => {});
       await session.detach().catch(() => {});

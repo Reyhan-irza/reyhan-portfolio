@@ -1,0 +1,70 @@
+/* Tentang: a karaoke disc. The screen is the television, the photo is the clip, the story is the lyrics. */
+.karaoke-stage { position: relative; height: calc(100svh + var(--chin)); overflow: clip; background: #000; }
+.karaoke-clip { --wide: max(100vw, 70svh); position: absolute; top: 0; left: 50%; width: var(--wide); margin-left: calc(var(--wide) / -2); will-change: transform; }
+.karaoke-beach { position: absolute !important; inset: 0; z-index: 2; pointer-events: none; }
+.karaoke-osd { position: absolute; z-index: 4; top: .75rem; right: 1rem; display: flex; gap: 2rem; margin: 0; color: #3dff6e; font: 400 2rem/2rem var(--lcd); text-shadow: .125rem .125rem #000; white-space: nowrap; pointer-events: none; }
+.karaoke-hint { position: absolute; z-index: 1; top: 3rem; right: 1rem; margin: 0; color: #ffe11e; font: 400 1rem/1rem var(--lcd); text-shadow: .125rem .125rem #000; pointer-events: none; }
+
+/* ---- Title card -------------------------------------------------------------- */
+.portfolio-shell .karaoke-title { --title: min(66vw, 118svh); position: absolute; inset: 0 0 calc(var(--chin) + var(--bar)); z-index: 3; display: grid; align-content: center; width: var(--title); margin: 0 auto; padding-bottom: 3rem; pointer-events: none; }
+.karaoke-line { position: relative; display: block; width: 64%; will-change: transform; }
+.karaoke-line + .karaoke-line { width: 88%; margin: -6% 0 0 12%; }
+.karaoke-credit { position: absolute; z-index: 3; inset: auto 0 calc(var(--chin) + var(--bar) + 2.5rem); margin: 0; color: #fff; font-weight: 700; font-size: 2.5rem; line-height: 3rem; text-align: center; text-shadow: .25rem 0 #0a0a3c, -.25rem 0 #0a0a3c, 0 .25rem #0a0a3c, 0 -.25rem #0a0a3c, .25rem .25rem #0a0a3c, -.25rem -.25rem #0a0a3c, .25rem -.25rem #0a0a3c, -.25rem .25rem #0a0a3c; pointer-events: none; }
+
+/* ---- Lyrics ---------------------------------------------------------------- */
+.karaoke-lyrics { margin: 0; pointer-events: none; }
+.verse { position: absolute; z-index: 1; inset: auto 0 calc(var(--chin) + var(--bar) + 1rem); display: grid; padding-inline: 4vw; visibility: hidden; font: 700 round(min(5.2vw, 12svh), var(--px))/1.16 var(--plain); }
+.verse[data-on] { visibility: visible; }
+.verse-row { display: flex; gap: .3em; white-space: nowrap; }
+.verse-row:last-child { justify-content: flex-end; }
+.verse-row > span { font-size: 0; } .verse-row .lyric { font-size: round(min(5.2vw, 12svh), var(--px)); }
+.lyric { position: relative; display: block; }
+.lyric-text { color: transparent; }
+.lyric canvas { position: absolute; top: calc(var(--edge, 0px) * -1); left: calc(var(--edge, 0px) * -1); display: block; max-width: none; image-rendering: pixelated; }
+.lyric-sung { position: absolute; inset: 0; overflow: hidden; }
+.lyric .lyric-sung { inset: calc(var(--edge, 0px) * -1); }
+.lyric-sung canvas { position: static; }
+.karaoke-line .lyric-sung > .pixel-art { width: 100%; }
+/* Three dots count the singer in. */
+.verse-count { display: flex; gap: .625rem; height: 2rem; padding-left: .125rem; }
+.verse-count i { width: 1.25rem; height: 1.25rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23b00814' d='M3 0h4v1h1v1h1v1h1v4H9v1H8v1H7v1H3V9H2V8H1V7H0V3h1V2h1V1h1z'/%3E%3Cpath fill='%23ffe11e' d='M3 1h4v1h1v1h1v4H8v1H7v1H3V8H2V7H1V3h1V2h1z'/%3E%3Cpath fill='%23fff' d='M3 2h2v1H3v2H2V3h1z'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.verse:is([data-count="2"], [data-count="1"], [data-count="0"]) i:nth-child(3), .verse:is([data-count="1"], [data-count="0"]) i:nth-child(2), .verse[data-count="0"] i:first-child { visibility: hidden; }
+
+html:not([data-screen="wide"]) {
+  .karaoke-osd { right: auto; left: 1rem; } .karaoke-osd span + span { display: none; }
+  .karaoke-hint { right: auto; left: 1rem; }
+  .portfolio-shell .karaoke-title { --title: min(96vw, 84svh); align-content: start; padding: 16svh 0 0; }
+  .karaoke-line { width: 82%; }
+  .karaoke-line + .karaoke-line { width: 100%; margin: -3% 0 0; }
+  .karaoke-credit { font-size: 1.25rem; line-height: 1.5rem; text-shadow: .125rem 0 #0a0a3c, -.125rem 0 #0a0a3c, 0 .125rem #0a0a3c, 0 -.125rem #0a0a3c, .125rem .125rem #0a0a3c, -.125rem -.125rem #0a0a3c, .125rem -.125rem #0a0a3c, -.125rem .125rem #0a0a3c; }
+  .verse-row { display: grid; gap: 0; justify-items: start; } .verse-row:last-child { justify-items: end; }
+  .verse-row .lyric { font-size: round(min(10.4vw, 8svh), var(--px)); }
+}
+
+/* ---- Drums ------------------------------------------------------------------- */
+.kit { position: absolute; padding: 0; translate: -50% -50%; rotate: var(--turn); border: 0; border-radius: 50%; background: none; opacity: 0; touch-action: manipulation; }
+.karaoke[data-playing] .kit { opacity: 1; }
+.kit[data-off] { visibility: hidden; }
+/* A blinking cross where there is something to touch, as in every adventure on a CD-ROM. */
+.kit::after { content: ""; position: absolute; top: 50%; left: 50%; width: 1.375rem; height: 1.375rem; translate: -50% -50%; rotate: calc(var(--turn) * -1); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h3v4h4v3H7v4H4V7H0V4h4z'/%3E%3Cpath fill='%23ffe11e' d='M5 1h1v4h4v1H6v4H5V6H1V5h4z'/%3E%3C/svg%3E") 0 0 / 100% 100%; animation: hotspot 1.2s steps(1) infinite; }
+@keyframes hotspot { 60% { opacity: 0; } }
+.kit span { position: absolute; z-index: 1; top: 50%; left: 50%; translate: -50% -2.75rem; rotate: calc(var(--turn) * -1); transform-origin: 50% 2.75rem; padding: .125rem .375rem; background: #ffffe1; color: #000; box-shadow: inset 0 0 0 .125rem #000; white-space: nowrap; visibility: hidden; }
+.kit:is(:hover, :focus-visible) span { visibility: visible; }
+.kit:is(:hover, :focus-visible)::after { animation: none; }
+.kit i { position: absolute; top: 50%; left: 50%; width: calc(var(--px) * 56); height: calc(var(--px) * 56); translate: -50% -50%; rotate: calc(var(--turn) * -1); opacity: 0; pointer-events: none; background: var(--burst) 0 0 / 100% 100%; image-rendering: pixelated; }
+.kit:active i { opacity: 1; }
+
+/* Without the scroll scene: the title card, and the story under it next to the photo. */
+@media (prefers-reduced-motion: reduce), (max-height: 439px) {
+  .karaoke-stage { display: grid; justify-items: center; gap: 2rem; height: auto; padding: 0 1rem calc(var(--bar) + 2rem); background: #12124a; }
+  .karaoke-stage :is(.karaoke-osd, .verse-count, .lyric canvas, .lyric-sung) { display: none; }
+  .karaoke-beach { inset: 0 0 auto; width: 100%; height: 26rem; z-index: 0; }
+  .portfolio-shell .karaoke-title { position: relative; inset: auto; z-index: 1; --title: min(100%, 44rem); height: 26rem; padding: 0; }
+  .karaoke-credit { position: static; margin-top: -4rem; z-index: 1; }
+  .karaoke-clip { position: relative; left: auto; width: min(100%, 27rem); margin: 0; }
+  .karaoke-stage .kit { opacity: 1; }
+  .karaoke-hint { position: static; margin-top: -1rem; }
+  .karaoke-lyrics { max-width: 42rem; text-align: center; }
+  .karaoke-stage .karaoke-lyrics :is(.verse, .verse-row, .verse-row > span, .lyric) { position: static; display: inline; padding: 0; visibility: visible; font: 400 2.5rem/3rem var(--ui); white-space: normal; }
+  .lyric-text { color: #fff; }
+}

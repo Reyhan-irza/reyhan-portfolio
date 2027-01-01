@@ -1,0 +1,75 @@
+/* Komentar: the chat program of every internet café, open on the desktop. */
+.chat { position: relative; overflow: clip; padding: 2rem .25rem calc(var(--bar) + 2.5rem); }
+.chat :is(h2, p, ol, ul) { margin: 0; padding: 0; list-style: none; }
+.chat i.window-key { display: block; }
+.chat-window { max-width: 100%; margin-inline: auto; }
+html:not([data-screen="wide"]) .chat-window > .window-menu { column-gap: .5rem; }
+.chat-caption { position: fixed; z-index: 39; top: 0; left: 0; box-sizing: border-box; height: 2.25rem; overflow: hidden; padding: .375rem .5rem; background: #000080; color: #fff; font: 700 1.25rem/1.5rem var(--ui); pointer-events: none; }
+
+.chat-tools { display: grid; gap: .375rem; padding: .25rem .125rem .5rem; }
+.chat-channel { display: none; }
+.chat-tools > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .375rem; }
+.chat-tools .field { padding: .375rem .5rem; }
+.chat select.field { appearance: none; padding-right: 2.5rem; background: #fff calc(100% - .25rem) 50% / 2rem calc(100% - .5rem) no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='18' viewBox='0 0 16 18' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='%23c0c0c0' d='M0 0h16v18H0z'/%3E%3Cpath fill='%23fff' d='M1 1h13v1H2v14H1z'/%3E%3Cpath fill='%23808080' d='M14 1h1v16H1v-1h13z'/%3E%3Cpath d='M15 0h1v18H0v-1h15zM4 7h7v1h-1v1H9v1H8v1H7v-1H6V9H5V8H4z'/%3E%3C/svg%3E"); }
+
+/* The grey ground between the program and the window of the channel. */
+.chat-desk { padding: .25rem; background: #808080; box-shadow: var(--sunken); }
+.chat-child .window-bar { margin-bottom: .125rem; }
+.chat-log { min-width: 0; padding: .375rem .5rem; background: #fff; box-shadow: var(--sunken); color: #000; overflow-wrap: anywhere; }
+.chat-log h2 { margin: -.125rem -.25rem .5rem; background: #000; }
+.chat-log h2 canvas { display: block; }
+.chat-log :is(li > div, .chat-system) { padding-left: 1rem; text-indent: -1rem; }
+.chat-log li > div + div { padding-left: 2rem; }
+.chat-system { color: #007300; }
+.chat-wrong { color: #c00; }
+.chat-log time { color: #6a6a6a; }
+.chat-log b { color: var(--nick); font-weight: 400; }
+.chat-log li > div + div b { color: #0000fc; }
+.chat-pinned { color: #9c009c; font-style: normal; }
+.chat-log li button { padding: 0; border: 0; background: none; color: #0000fc; text-decoration: underline; }
+.chat-page { display: flex; margin: .5rem auto; }
+.smiley { display: inline-block; width: 1.375rem; height: 1.375rem; vertical-align: -.25rem; }
+
+.chat-names { max-height: 9.5rem; overflow: auto; margin-top: .25rem !important; padding: .25rem .375rem !important; background: #fff; box-shadow: var(--sunken); }
+.chat-names li { display: block; overflow: hidden; white-space: nowrap; }
+.chat-names b { font-weight: 400; }
+.chat-names button { display: block; width: 100%; padding: .125rem 0; border: 0; background: none; text-align: left; }
+.chat-names [aria-pressed="true"] { background: #000080; color: #fff; }
+
+.chat-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .25rem .5rem; padding: .5rem .25rem .25rem; }
+.chat-form > :is(label, .field, .chat-smileys) { grid-column: 1 / -1; }
+.chat-form textarea { display: block; resize: none; }
+.chat-form label + .field { margin-bottom: .25rem; }
+.chat-smileys { display: flex; margin-bottom: .25rem; }
+.chat-smileys button { display: grid; place-items: center; width: 3rem; height: 2.75rem; padding: 0; border: 0; background: #c0c0c0; box-shadow: var(--button); }
+.chat-smileys button:active { box-shadow: var(--held); }
+.chat-smileys .smiley { vertical-align: 0; }
+.chat-form .btn { order: 2; }
+.chat-status { display: flex; gap: .25rem; padding-top: .375rem !important; }
+.chat-status span { padding: .25rem .5rem; box-shadow: var(--groove); }
+.chat-status span:first-child { flex: 1; }
+
+html[data-screen="wide"] {
+  .chat { padding: 2.5rem 1rem calc(var(--bar) + 3rem); }
+  .chat-window { width: 82rem; }
+  .chat-tools { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .chat-channel { display: flex; align-items: center; gap: .5rem; padding: .375rem 1.25rem .375rem .5rem; background: var(--stipple); box-shadow: var(--held); }
+  .chat-tools > div { grid-template-columns: 26rem 18rem; justify-content: end; }
+  .chat-desk { padding: .75rem; }
+  .chat-log { padding: .5rem .75rem; font: 400 1.25rem/1.5rem var(--mono); }
+  .chat-log h2 { margin: -.25rem -.5rem .5rem; }
+  .chat-log .btn { font-family: var(--ui); }
+  .chat-room { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: .25rem; }
+  .chat-names { max-height: none; margin: 0 !important; contain: size; }
+  .chat-names button { padding: 0; }
+  .chat-form { grid-template: "nl ml ." auto "nf mf b" auto "s mf c" auto / 17rem minmax(0, 1fr) 9.5rem; gap: .25rem .75rem; }
+  .chat-form > * { grid-column: auto; margin: 0 !important; }
+  .chat-form label[for="comment-name"] { grid-area: nl; }
+  .chat-form label[for="comment-message"] { grid-area: ml; }
+  #comment-name { grid-area: nf; }
+  #comment-message { grid-area: mf; }
+  .chat-smileys { grid-area: s; }
+  .chat-form .btn { grid-area: b; }
+  .chat-count { grid-area: c; text-align: center; }
+}
+@media (pointer: coarse) { .chat-names button { padding: .375rem 0; } }

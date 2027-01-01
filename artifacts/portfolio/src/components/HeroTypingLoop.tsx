@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { gsap, MOTION } from "../lib/motion";
+import { gsap } from "../lib/motion";
 const phrases = ["web development", "TypeScript & Tailwind", "AI-assisted projects"];
 export default function HeroTypingLoop({ ready }: { ready: boolean }) {
   const textRef = useRef<HTMLSpanElement>(null);
@@ -16,8 +16,8 @@ export default function HeroTypingLoop({ ready }: { ready: boolean }) {
           const text = phrase.slice(0, Math.round(progress.count));
           if (element.textContent !== text) element.textContent = text;
         };
-        timeline.fromTo(progress, { count: 0 }, { count: phrase.length, duration: MOTION.text, ease: "none", onUpdate: update })
-          .to(progress, { count: 0, duration: MOTION.text, ease: "none", onUpdate: update }, `+=${MOTION.reveal}`);
+        timeline.fromTo(progress, { count: 0 }, { count: phrase.length, duration: .7, ease: "none", onUpdate: update })
+          .to(progress, { count: 0, duration: .7, ease: "none", onUpdate: update }, "+=.9");
       });
       let visible = false;
       const visibility = () => { timeline.paused(document.hidden || !visible); };

@@ -1,0 +1,115 @@
+/* The desktop of a warnet computer. Sizes count in pixels of that screen: 1rem is eight of them. */
+.hero { position: relative; box-sizing: border-box; min-height: 100svh; overflow: clip; color: #000; }
+.hero[data-wallpaper="polos"] { --canvas: #008080; }
+.hero-wallpaper { position: absolute; inset: 0; }
+.hero-wallpaper .pixel-art { width: 100%; height: 100%; }
+.desktop p { margin: 0; }
+
+.hero-photo .sunken, .hero-note .sunken { padding: .25rem; }
+.hero-photo .pixel-art { width: 100%; }
+.hero-note .sunken { box-sizing: border-box; padding: .5rem .625rem; }
+.hero-note .sunken p + p { margin-top: .5rem; }
+@media (prefers-reduced-motion: no-preference) { .hero-typing-loop { white-space: nowrap; } }
+.typing-cursor { display: inline-block; width: .125rem; height: 1.25rem; margin-left: .125rem; vertical-align: -.25rem; background: #000; animation: caret 1.06s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.hero-ask-body { display: flex; align-items: center; gap: 1rem; padding: .75rem .875rem .625rem; }
+.hero-ask-body p { flex: 1; }
+.hero-name { margin: 0; pointer-events: none; user-select: none; }
+.hero-name > [data-hero-word], .hero-name [data-hero-title-line] { display: block; }
+
+.desktop-icons { margin: 0; padding: 0; list-style: none; color: #fff; }
+.desktop-icons button { display: flex; flex-direction: column; align-items: center; gap: .375rem; width: 9.25rem; padding: .25rem 0; border: 0; background: none; color: inherit; text-align: center; }
+/* Labels stand on the desktop's own colour, also in front of a wallpaper. */
+.desktop-icons span { padding: 0 .25rem .125rem; background: #008080; white-space: nowrap; }
+.desktop-icons button:is(:hover, :focus-visible) span { background: #000080; }
+.portfolio-shell .desktop-icons button:focus-visible { outline: 0; }
+.desktop-icons button:focus-visible span { outline: .125rem dotted #ff0; }
+
+.hero-dialog { position: absolute; z-index: 1001; left: 50%; top: 50%; translate: -50% -50%; }
+.hero-display { width: 27rem; }
+.hero-display .window { display: grid; }
+.hero-monitor { display: grid; place-items: center; height: 14.5rem; }
+/* The little monitor of the display settings, with the chosen wallpaper on it. */
+.hero-monitor i { position: relative; display: block; box-sizing: border-box; width: 15rem; height: 11.25rem; padding: .875rem 1rem 1.375rem; background: #c0c0c0; box-shadow: var(--window); }
+.hero-monitor i::after { content: ""; position: absolute; top: 100%; left: 50%; width: 7rem; height: 1rem; background: #808080; box-shadow: 0 -.125rem #000 inset; translate: -50% 0; }
+.hero-monitor .pixel-art { width: 100%; height: 100%; background: #008080; }
+.hero-display fieldset { margin: 1rem .75rem .5rem; padding: .25rem; border: 0; background: #fff; box-shadow: var(--sunken); }
+.hero-display legend { float: left; width: 100%; margin: -1.625rem 0 0; padding: 0; }
+.hero-display fieldset { margin-top: 2rem; }
+.hero-display label { display: flex; align-items: center; gap: .5rem; padding: .125rem .5rem; }
+.hero-display label input { position: absolute; opacity: 0; }
+.hero-display label:has(input:checked) { background: #000080; color: #fff; }
+.hero-display label:has(input:focus-visible) { outline: .125rem dotted #ff0; outline-offset: -.125rem; }
+.hero-display .btn { justify-self: end; margin: .375rem .75rem .75rem; }
+.hero-internet { width: 25rem; }
+.hero-internet ul { margin: .5rem; padding: .25rem; list-style: none; }
+.hero-internet a { display: flex; align-items: center; gap: .625rem; min-height: 2.75rem; padding: 0 .5rem; color: #0000ff; text-decoration: none; }
+.hero-internet a span { margin-left: auto; color: #000; }
+.hero-internet a:is(:hover, :focus-visible) { background: #000080; color: #fff; }
+.hero-internet a:is(:hover, :focus-visible) span { color: #fff; }
+.portfolio-shell .hero-internet a:focus-visible { outline: .125rem dotted #ff0; outline-offset: -.125rem; }
+
+/* ---- A computer screen: everything has its place on one desktop --------------------------------------- */
+html[data-screen="wide"] {
+  .hero { --rows: calc(100svh - var(--bar)); --photo: round(down, min(36.5rem, (var(--rows) - 16.5rem) * .93, 30vw), var(--px)); --name: round(down, min(67.3vw, var(--rows) * 1.575), var(--px)); --side: max(.75rem, 50vw - var(--photo) / 2 - 33rem); height: 100svh; }
+  .desktop { position: absolute; inset: 0 0 var(--bar); }
+  .desktop > * { position: absolute; }
+  .hero-photo { top: .75rem; left: calc(50% - var(--photo) / 2 - .625rem); width: calc(var(--photo) + 1.25rem); }
+  .hero-note { z-index: 3; top: clamp(.75rem, var(--rows) - 36.5rem, 1.5rem); left: max(10.75rem, 50vw - var(--photo) / 2 - 22.75rem); width: 21rem; }
+  /* On a laptop the last line of the note would end up behind the name: there its window goes without a menu. */
+  .hero-note .window-menu { box-sizing: border-box; height: clamp(0px, (var(--rows) - 38rem) * 99, 2.375rem); padding-block: clamp(0px, (var(--rows) - 38rem) * 99, .5rem) 0; overflow: hidden; }
+  .hero-billing { z-index: 2; top: .75rem; right: var(--side); }
+  .hero-ask { z-index: 21; bottom: .75rem; left: calc(50% - 21rem); width: 42rem; }
+  .hero-player { z-index: 3; bottom: .75rem; right: var(--side); }
+  .hero-name { z-index: 20; bottom: 7rem; left: calc(50% - var(--name) / 2); width: var(--name); }
+  .hero-name [data-hero-word] + [data-hero-word] { position: absolute; inset: 0; }
+  .hero-name-tall { display: none; }
+  .desktop-icons { top: .75rem; bottom: .5rem; left: .75rem; display: flex; flex-direction: column; }
+  .desktop-icons li { flex: 0 1 7.25rem; min-height: 0; }
+  .desktop-bin { display: none; }
+}
+html[data-screen="wide"]:not([data-rows="tall"]) .hero-player .player {
+  width: min(20.5rem, 50vw - 22.25rem);
+  .player-seek, .player-title, .player-facts { display: none; }
+  .player-screen { grid-template: "time bars" 2.25rem / minmax(0, 1fr) 9.5rem; }
+}
+html[data-screen="wide"][data-rows="tall"] { .hero-note { top: 7rem; } .hero-player { top: 22.5rem; bottom: auto; } }
+html[data-screen="wide"][data-rows="low"] {
+  .hero { --photo: round(down, min(36.5rem, (var(--rows) - 14.25rem) * .93, 30vw), var(--px)); }
+  .hero-ask .window-bar, .desktop .window-menu { display: none; }
+  .hero-note { top: .75rem; }
+  .hero-name { bottom: 5.25rem; }
+  .billing .section-marquee { display: none; }
+  .billing-place { height: 4.25rem; }
+}
+
+/* ---- Tablets and phones: the same windows, one under the other ------------------------------------------ */
+html:not([data-screen="wide"]) {
+  .hero-wallpaper { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; }
+  .desktop { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1rem; padding: .75rem .75rem calc(var(--bar) + 2.5rem); }
+  .hero-photo { --photo: round(down, min(100vw - 2.75rem, (100svh - var(--bar) - 20.5rem) * .93, 44rem), var(--px)); width: calc(var(--photo) + 1.25rem); }
+  .hero-photo .window-menu { display: none; }
+  .hero-name { position: relative; z-index: 20; width: round(down, min(100vw - 1.5rem, 58rem), var(--px)); margin-top: calc(min(100vw, 58rem) * -.36); }
+  .hero-name [data-hero-word] + [data-hero-word] { position: absolute; inset: 0; }
+  .hero-name-wide { display: none; }
+  .hero-ask, .hero-note { width: min(100%, 44rem); }
+  .hero-ask { z-index: 21; margin-top: -1.25rem; }
+  .hero-ask .window-bar { display: none; }
+  .hero-billing, .hero-billing .billing, .hero-player .player { width: min(100%, 27.75rem); }
+  .desktop-icons { display: grid; grid-template-columns: repeat(3, 9.25rem); gap: 1rem 0; margin-top: .5rem; }
+  .desktop-icons span { white-space: normal; }
+  .hero-dialog { top: auto; bottom: 14rem; max-width: calc(100% - 1rem); }
+}
+/* A phone on its side: the whole name on one line over the foot of the photo. */
+html[data-rows="low"]:not([data-screen="wide"]) {
+  .desktop { padding-top: .5rem; }
+  .hero-photo { --photo: round(down, (100svh - var(--bar) - 11.75rem) * .93, var(--px)); }
+  .hero-name { width: round(down, min(100vw - 1.5rem, 52rem), var(--px)); margin-top: calc(min(100vw - 1.5rem, 52rem) * -.17 - 1rem); }
+  .hero-name-tall { display: none; }
+  .hero-name-wide { display: block; }
+  .hero-ask { margin-top: -1.75rem; }
+}
+html[data-screen="narrow"] .hero-ask-body { display: grid; grid-template-columns: auto 1fr 1fr; gap: .75rem .5rem; padding: .75rem .5rem .5rem; }
+html[data-screen="narrow"] .hero-ask-body p { grid-column: 2 / -1; }
+html[data-screen="narrow"] .hero-ask-body .btn { min-width: 0; }
+html[data-screen="narrow"] .hero-ask-body .btn--main { grid-column: 1 / 3; }

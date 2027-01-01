@@ -1,5 +1,6 @@
 import { useLayoutEffect } from "react";
 import { gsap, ScrollSmoother, ScrollTrigger } from "../lib/motion";
+import { filmRunning, onFilmRest } from "../lib/film";
 import { shouldAutoScrollFocus, syncScrollLock } from "../lib/scroll";
 
 // Mount before scene components so ScrollSmoother installs its scroller once,
@@ -20,11 +21,20 @@ export function PortfolioScrollController() {
       autoResize: false,
       onFocusIn: (_smoother, event) => shouldAutoScrollFocus(content, event),
     });
+    // Typing in a half-visible field or finding text on the page scrolls the wrapper itself.
+    // Hand that over to the page: otherwise everything jumps back on the next click.
+    const straighten = () => {
+      const moved = wrapper.scrollTop;
+      if (!moved || wrapper.hasAttribute("data-scroll-native")) return;
+      wrapper.scrollTop = 0;
+      smoother.scrollTop(smoother.scrollTop() + moved);
+    };
+    wrapper.addEventListener("scroll", straighten, { passive: true });
     const pointerMedia = gsap.matchMedia();
     pointerMedia.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
       const dots = Array.from({ length: 4 }, () => {
         const dot = document.createElement("i");
-        dot.className = "rv-pointer-dot";
+        dot.className = "pointer-trail";
         dot.setAttribute("aria-hidden", "true");
         document.body.append(dot);
         return dot;
@@ -60,7 +70,9 @@ export function PortfolioScrollController() {
       pending = true;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        if (disposed || touching || (ScrollTrigger.isScrolling() && (ScrollTrigger.isTouch === 1 || !geometryChanged))) return;
+        // Behind the intro's film fonts, split lines and pins still change the measurements: they are taken once
+        // when it rests, and not once for each change.
+        if (disposed || touching || filmRunning() || (ScrollTrigger.isScrolling() && (ScrollTrigger.isTouch === 1 || !geometryChanged))) return;
         pending = false; geometryChanged = false;
         // The frame and scrollEnd already defer measurement until idle. A second
         // resize debounce can measure the transient lines before SplitText reflows.
@@ -69,12 +81,12 @@ export function PortfolioScrollController() {
     };
     const syncHash = () => {
       const target = document.getElementById(location.hash.slice(1));
-      if (target && content.contains(target)) smoother.scrollTo(target, false, "top 96px");
+      if (target && content.contains(target)) smoother.scrollTo(target, false, "top top");
     };
     const onHashChange = (event: HashChangeEvent) => {
       if (event.isTrusted) syncHash();
     };
-    const afterScroll = () => { if (pending) refresh(); };
+    const catchUp = () => { if (pending) refresh(); };
     const touchStart = () => { touching = true; };
     const touchEnd = (event: TouchEvent) => {
       touching = event.touches.length > 0;
@@ -105,34 +117,30 @@ export function PortfolioScrollController() {
       syncScrollLock();
     });
     lockObserver.observe(document.body, { attributes: true, attributeFilter: ["style"] });
+    // Sections are sized in svh, which stays put while a phone's address bar slides away: any change here is real.
     let width = content.offsetWidth, height = content.offsetHeight;
-    let viewportHeight = window.innerHeight;
     const resizeObserver = new ResizeObserver(([entry]) => {
       const box = entry.borderBoxSize[0];
       const nextWidth = Math.round(box?.inlineSize ?? entry.contentRect.width);
       const nextHeight = Math.round(box?.blockSize ?? entry.contentRect.height);
-      const viewportChange = Math.abs(window.innerHeight - viewportHeight);
-      const bodyChange = Math.abs(nextHeight - height);
-      // A short change in mobile chrome also resizes svh-based hero content.
-      const browserChrome = nextWidth === width && ScrollTrigger.isTouch === 1
-        && viewportChange > 0 && viewportChange < viewportHeight * .25
-        && bodyChange <= viewportChange * 2 + 2;
       if (nextWidth !== width) geometryChanged = true;
-      if ((nextWidth !== width || nextHeight !== height) && !browserChrome) refresh();
-      width = nextWidth; height = nextHeight; viewportHeight = window.innerHeight;
+      if (nextWidth !== width || nextHeight !== height) refresh();
+      width = nextWidth; height = nextHeight;
     });
     resizeObserver.observe(content, { box: "border-box" });
     window.addEventListener("portfolio:lines-changed", linesChanged);
     window.addEventListener("load", refresh);
     window.addEventListener("hashchange", onHashChange);
     window.addEventListener("portfolio:scroll-lock", syncScrollLock);
-    ScrollTrigger.addEventListener("scrollEnd", afterScroll);
+    const stopWaiting = onFilmRest(catchUp);
+    ScrollTrigger.addEventListener("scrollEnd", catchUp);
     reduced.addEventListener("change", sync);
     document.fonts.ready.then(() => { if (!disposed) refresh(); });
     sync();
     const initialHashFrame = requestAnimationFrame(syncHash);
     return () => {
       disposed = true; cancelAnimationFrame(frame); cancelAnimationFrame(initialHashFrame);
+      wrapper.removeEventListener("scroll", straighten);
       window.removeEventListener("touchstart", touchStart);
       window.removeEventListener("touchend", touchEnd);
       window.removeEventListener("touchcancel", touchEnd);
@@ -141,7 +149,8 @@ export function PortfolioScrollController() {
       window.removeEventListener("load", refresh);
       window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("portfolio:scroll-lock", syncScrollLock);
-      ScrollTrigger.removeEventListener("scrollEnd", afterScroll);
+      stopWaiting();
+      ScrollTrigger.removeEventListener("scrollEnd", catchUp);
       reduced.removeEventListener("change", sync);
       pointerMedia.revert();
       smoother.kill();

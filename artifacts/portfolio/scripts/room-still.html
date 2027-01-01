@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Room still</title>
+<style>@font-face{font-family:"Vierlyk Pixel";src:url(/src/assets/type/vierlyk-pixel.ttf)}body{margin:0;background:#000}canvas{display:block}</style><canvas></canvas>
+<script type="module">
+import { createRoom } from "/src/room/scene.ts";
+const q = new URLSearchParams(location.search), w = +q.get("w"), h = +q.get("h"), canvas = document.querySelector("canvas");
+await document.fonts.load('20px "Vierlyk Pixel"');
+const room = createRoom(canvas, { still: !q.has("on"), shot: q.get("shot") });
+// Twice the size, then down by half: soft edges, and the colours are left whole for <PixelArt> to lay down.
+room.resize(w * 2, h * 2); await room.ready;
+if (q.has("on")) room.power(true);
+room.render(); room.render();
+const half = document.createElement("canvas"), c = half.getContext("2d");
+half.width = w; half.height = h; c.imageSmoothingQuality = "high"; c.drawImage(canvas, 0, 0, w, h);
+window.still = { image: half.toDataURL("image/webp", .88), project: room.project(), stats: room.stats() };
+</script>

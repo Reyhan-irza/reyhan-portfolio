@@ -1,0 +1,64 @@
+/* Lagu: a home-made cassette on a batik cloth, with its card and the recorder. --u is one unit of the drawings in scripts/art/tape.js. */
+.mixtape { --u: .125rem; position: relative; overflow: clip; padding: 2rem .25rem calc(var(--bar) + 2.5rem); background: #4a2a14 url("../assets/art/batik.webp") 0 0 / calc(var(--px) * 48) auto; }
+.mixtape :is(h2, p, ol) { margin: 0; padding: 0; list-style: none; }
+.mixtape-table { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.5rem; }
+
+/* ---- The card from the case, one leaf under the other ---------------------------- */
+.inlay-cover, .inlay-leaf { box-sizing: border-box; width: 26.25rem; box-shadow: .375rem .375rem 0 rgb(16 6 0 / 60%); }
+.inlay { order: 2; perspective: 90rem; perspective-origin: 50% 20%; }
+.inlay-leaf { transform-origin: 50% 0; background: #fbfaf0; color: #1a2c9c; }
+.portfolio-shell .inlay-head { display: flex; justify-content: space-between; padding: .375rem .625rem .25rem; background: #c4101c; color: #fff; font: 400 1rem/1rem var(--lcd); }
+.inlay-head b { font-weight: 400; }
+.inlay-songs li { border-bottom: .125rem solid #b9d0ea; }
+.inlay-songs button { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-items: center; width: 100%; min-height: 4rem; padding: 0 .125rem 0 .5rem; border: 0; background: none; color: inherit; text-align: left; }
+.inlay-songs i { align-self: start; padding-top: .5rem; font: 700 1.25rem/1.5rem var(--ui); }
+.written { width: 23.75rem; }
+@media (hover: hover) { .inlay-songs button:hover { background: #dce8f6; } }
+/* A marker pen over the song in the deck. */
+.inlay-songs [aria-pressed="true"] { background: #ffe94a; }
+
+/* ---- The cassette ------------------------------------------------------------------ */
+.mixtape-case { display: grid; justify-items: center; }
+.cassette { --c: calc((100vw - .75rem) / 268); position: relative; z-index: 2; width: calc(var(--c) * 268); }
+.cassette-body { position: relative; }
+.cassette-reels, .cassette-pencil { position: absolute; max-width: none; image-rendering: pixelated; }
+.cassette-body > .pixel-art { z-index: 1; }
+.cassette-pencil { z-index: 3; pointer-events: none; }
+.cassette-label { position: absolute; z-index: 2; top: calc(var(--c) * 11); left: calc(var(--c) * 19); display: flex; align-items: flex-end; gap: .375rem; box-sizing: border-box; width: calc(var(--c) * 222); height: calc(var(--c) * 42); overflow: hidden; padding: 0 .375rem .125rem; background: linear-gradient(var(--tape) 0 .625rem, #14141c 0 .75rem, transparent 0), repeating-linear-gradient(#f7f3e4 0 1.375rem, #b8b3a0 0 1.5rem); }
+.cassette-label > b { flex: none; align-self: center; margin-top: .625rem; padding: .25rem .25rem .125rem .375rem; background: #14141c; color: #fff; font: 400 1rem/1rem var(--lcd); }
+.cassette-label .written { flex: none; width: 18.75rem; margin-bottom: -.125rem; }
+.cassette-grip { position: absolute; z-index: 4; top: -3.5rem; left: -3.5rem; width: 7rem; height: 7rem; border-radius: 50%; cursor: grab; touch-action: none; }
+.cassette-grip:active { cursor: grabbing; }
+.portfolio-shell .mixtape-hint { justify-self: start; width: 15rem; margin: 1.5rem 0 0 .75rem; padding: .625rem .75rem .75rem; background: #ffe97a; box-shadow: .25rem .25rem 0 rgb(16 6 0 / 60%); color: #2a2208; }
+
+/* ---- The recorder ------------------------------------------------------------------ */
+.deck-set { order: 3; position: relative; }
+.deck-screen, .deck-player, .deck-key { position: absolute; }
+.deck-screen { box-sizing: border-box; overflow: hidden; padding: .625rem .625rem 0; background: #06120f; box-shadow: inset 0 0 0 .125rem #2b3a36; color: #59f0c4; font: 400 1rem/1.125rem var(--lcd); }
+.deck-screen :is(b, span) { display: block; font-weight: 400; }
+.deck-screen span { margin: .25rem 0 .5rem; }
+.deck-screen p { color: #2fa487; }
+.deck-player { display: grid; align-items: center; padding: 0 .5rem; box-sizing: border-box; background: #121212; }
+.deck-player iframe { display: block; width: 100%; border: 0; }
+.deck-key { padding: 0; border: 0; background: none; }
+.deck-key .pixel-art { position: absolute !important; inset: 0; opacity: 0; }
+.deck-key:is(:active, [data-down]) .pixel-art { opacity: 1; }
+.portfolio-shell .deck-key:focus-visible { outline: .125rem dotted #ff0; outline-offset: -.375rem; }
+
+html[data-screen="wide"] {
+  .mixtape { padding: 3rem 2rem calc(var(--bar) + 3rem); }
+  .mixtape-table { grid-template: 15.75rem 8rem auto / 28.75rem auto; justify-content: center; align-items: start; gap: 0 3rem; }
+  .inlay-cover { grid-area: 1 / 1; }
+  .inlay { grid-area: 2 / 1 / 4 / 2; }
+  .inlay-cover, .inlay-leaf { width: 28.75rem; }
+  .inlay-leaf { border-top: .125rem dashed #b8b3a0; }
+  .inlay-songs button { grid-template-columns: 2.5rem minmax(0, 1fr); min-height: 4.25rem; padding-left: .75rem; }
+  .mixtape-case { grid-area: 1 / 2 / 3 / 3; grid-template-columns: auto auto; justify-content: space-between; align-items: start; justify-items: start; width: 46.5rem; }
+  .cassette { --c: .125rem; }
+  .cassette-label .written { width: 23.75rem; }
+  .portfolio-shell .mixtape-hint { width: 11rem; margin: .5rem 0 0; }
+  .deck-set { grid-area: 3 / 2; }
+  .deck-screen { padding-top: .75rem; }
+  .deck-screen b { font: 400 2rem/2rem var(--lcd); }
+}
+html[data-screen="medium"] { .cassette { --c: .125rem; } .cassette-label .written { width: 23.75rem; } .inlay-cover, .inlay-leaf { width: 28.75rem; } .inlay-songs button { grid-template-columns: 2.5rem minmax(0, 1fr); } }

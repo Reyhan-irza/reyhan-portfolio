@@ -1,0 +1,29 @@
+/* Drawn after the lock screen of the billing programs of the time: gradient banner, white name plate, cyan panel. */
+.billing { width: 27.75rem; color: #000; }
+.billing-banner { display: flex; align-items: center; justify-content: center; gap: .625rem; box-sizing: border-box; height: 3.5rem; background: linear-gradient(90deg, #000060, #0030c8 55%, #18a0ff); color: #fff; font: 700 2.125rem/1 var(--plain); white-space: nowrap; }
+.billing-banner b { text-shadow: .125rem .125rem #000040; }
+.billing-banner span { color: #d8ff3c; font-size: 1.25rem; }
+.billing-place { box-sizing: border-box; height: 5.625rem; padding: .375rem .5rem 0; background: #fff; text-align: center; overflow: hidden; }
+.billing-place > p:first-child { color: #0000c0; font: 700 1.875rem/2.125rem var(--serif); }
+.billing-place .section-marquee { height: 1.5rem; overflow: hidden; color: #0000ff; white-space: nowrap; }
+.billing-time { white-space: nowrap; }
+.billing-time b { font-weight: 700; }
+.billing-time span { margin-left: .75rem; }
+.billing-panel { display: flex; gap: .625rem; box-sizing: border-box; padding: .625rem; background: #00c8d0; box-shadow: inset 0 0 0 .125rem #00e8f0; }
+.billing-keys { flex: none; display: grid; grid-template-columns: 6.5rem 6.5rem; gap: .25rem; align-content: start; }
+.billing-keys button { height: 2.25rem; padding: 0 0 .125rem; border: 0; background: #c0c0c0; color: #000; box-shadow: var(--button); white-space: nowrap; }
+.billing-keys button:is(:active, [data-held]):not(:disabled) { padding: .125rem 0 0 .125rem; box-shadow: var(--held); }
+.billing-keys button:disabled { color: #808080; text-shadow: .125rem .125rem #fff; }
+.portfolio-shell .billing-keys button:focus-visible { outline: .125rem dotted #000; outline-offset: -.5rem; }
+.billing-keys u { text-decoration: none; box-shadow: 0 .125rem currentColor; }
+.billing-warning { flex: 1; min-width: 0; }
+.billing-station { font: 700 1.875rem/1.75rem var(--plain); white-space: nowrap; }
+.billing label { display: flex; align-items: center; gap: .125rem; height: 1.5rem; white-space: nowrap; cursor: var(--hand, pointer); }
+.billing label input { position: absolute; opacity: 0; pointer-events: none; }
+.billing label i { flex: none; width: 1.5rem; height: 1.5rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h4v1h2v1H8V1H4v1H2v2H1v4h1v1H1V8H0V4h1V2h1V1h2z' fill='%23808080'/%3E%3Cpath d='M4 1h4v1h2v1H8V2H4v1H3v1H2v4H1V4h1V2h2z'/%3E%3Cpath d='M4 2h4v1h1v1h1v4H9v1H8v1H4V9H3V8H2V4h1V3h1z' fill='%23fff'/%3E%3Cpath d='M10 2h1v2h1v4h-1v2h-1v1H8v1H4v-1H2v-1h2v1h4v-1h2V8h1V4h-1z' fill='%23fff'/%3E%3C/svg%3E") center / 100% no-repeat; image-rendering: pixelated; }
+.billing label input:checked + i { background-image: radial-gradient(circle, #000 0 .25rem, transparent 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h4v1h2v1H8V1H4v1H2v2H1v4h1v1H1V8H0V4h1V2h1V1h2z' fill='%23808080'/%3E%3Cpath d='M4 1h4v1h2v1H8V2H4v1H3v1H2v4H1V4h1V2h2z'/%3E%3Cpath d='M4 2h4v1h1v1h1v4H9v1H8v1H4V9H3V8H2V4h1V3h1z' fill='%23fff'/%3E%3Cpath d='M10 2h1v2h1v4h-1v2h-1v1H8v1H4v-1H2v-1h2v1h4v-1h2V8h1V4h-1z' fill='%23fff'/%3E%3Cpath d='M5 4h2v1h1v2H7v1H5V7H4V5h1z'/%3E%3C/svg%3E"); }
+.billing label:focus-within { outline: .125rem dotted #000; }
+.billing-warning > div { display: flex; align-items: center; gap: .375rem; }
+.billing-warning .field { width: 3rem; min-height: 0; height: 1.75rem; padding: 0 .375rem; appearance: textfield; }
+.billing .field::-webkit-inner-spin-button { display: none; }
+@media (pointer: coarse) { .billing-keys button { height: 3rem; } .billing label { height: 2rem; } }

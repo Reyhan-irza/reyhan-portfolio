@@ -1,0 +1,27 @@
+/* The room picture and the numbers that place things on its TV screen.
+   --ih is the drawn height of the picture under object-fit: cover; the fractions come
+   from scripts/render-room-stills.mjs. */
+.room-stage, .rv-intro {
+  --ih: max(100svh, 50vw); --tv-w: calc(var(--ih) * .3957); --tv-h: calc(var(--ih) * .2953); --tv-y: calc(var(--ih) * .0344);
+  --room: url("/room/wide.webp");
+}
+@media (max-aspect-ratio: 1/1) {
+  .room-stage, .rv-intro { --ih: max(100svh, 177.78vw); --tv-w: calc(var(--ih) * .3458); --tv-h: calc(var(--ih) * .2588); --tv-y: calc(var(--ih) * .0129); --room: url("/room/tall.webp"); }
+}
+.room-stage { position: relative; }
+.room-layer { position: absolute; inset: 0 0 auto; height: 100svh; z-index: 20; overflow: hidden; background: #120d0a; color: #fff; }
+.room-layer[data-hover] > canvas { cursor: var(--hand, pointer); }
+.room-layer > canvas { position: absolute; top: 0; left: 0; opacity: 0; display: block; image-rendering: pixelated; }
+.pixel-art:is(.room-picture, .ident) { position: absolute; inset: 0; }
+/* What the tube throws into the room. */
+.room-glow { position: absolute; left: 50%; top: calc(50% + var(--tv-y) + var(--tv-h) * .1); width: calc(var(--tv-w) * 2.6); height: calc(var(--tv-h) * 2.4); translate: -50% -50%; background: radial-gradient(closest-side, rgb(110 150 255 / .3), rgb(110 150 255 / .14) 55%, transparent); pointer-events: none; }
+.room-tube { position: absolute; left: calc(50% - var(--tv-w) / 2); top: calc(50% + var(--tv-y) - var(--tv-h) / 2); width: var(--tv-w); height: var(--tv-h); overflow: hidden; }
+
+/* What can be done here, on a strip under the picture: the way adventure games of the time asked for it. */
+.room-verbs { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: 1fr auto; gap: .125rem 1rem; align-items: center; box-sizing: border-box; padding: .375rem .75rem .5rem; background: #000; text-align: center; }
+.room-verbs p { margin: 0; color: #55ffff; }
+.room-verbs ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1rem; margin: 0; padding: 0; list-style: none; }
+.room-verbs button { padding: .125rem .25rem; border: 0; background: none; color: #00b800; text-shadow: .125rem .125rem #003c00; }
+.room-verbs :is(button:hover, button:focus-visible, button[data-now]) { color: #ffff55; text-shadow: .125rem .125rem #5a5a00; }
+.room-verbs button:focus-visible { outline: .125rem dotted #ffff55; outline-offset: 0; }
+.room-verbs .room-enter { grid-area: 1 / 2 / 3; height: 100%; padding: 0 .875rem .125rem; background: #5a1060; box-shadow: inset -.125rem -.125rem #2c0630, inset .125rem .125rem #a83cb0; color: #ffff55; font-weight: 700; text-shadow: .125rem .125rem #2c0630; }

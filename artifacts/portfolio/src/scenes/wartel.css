@@ -1,0 +1,45 @@
+/* Kontak: a booth in a telephone shop, with the board of the shop above it. --u is one unit of the phone as drawn (scripts/art/wartel.js). */
+.wartel {
+  --u: min((100vw - 1rem) / 216, 3.4px); position: relative; overflow: clip; padding: 1.5rem .5rem calc(var(--bar) + 2.5rem);
+  /* Grooved boards, and the shelf the phone stands on. */
+  background: linear-gradient(#3b2413 0 0) 0 100% / 100% calc(var(--bar) + 1rem) no-repeat, linear-gradient(#a87c4e 0 .25rem, #7a5330 0) 0 calc(100% - var(--bar) - 1rem) / 100% 2.75rem no-repeat, repeating-linear-gradient(90deg, #1f5069 0 .125rem, #5494b0 0 .25rem, #37789a 0 5.875rem, #2c6685 0 6rem);
+}
+.wartel :is(h2, p) { margin: 0; }
+.wartel-sign { position: relative; width: min(100%, 27rem); margin-inline: auto !important; }
+.booth { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.25rem; margin-top: 1rem; }
+.booth-wall { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; width: 100%; max-width: 27rem; }
+.wartel-lead { padding: .625rem .75rem; background: #fbf8ea; box-shadow: .25rem .25rem 0 rgb(8 24 36 / 55%); color: #14141c; }
+.booth-tariff { display: none !important; }
+
+/* The meter: a white box with red light-emitting digits. */
+.meter { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem; padding: .625rem; background: #e6e6de; box-shadow: inset -.125rem -.125rem #8f8f86, inset .125rem .125rem #fff, .375rem .375rem 0 rgb(8 24 36 / 55%); color: #14141c; }
+.meter-led { grid-column: 1 / -1; position: relative; padding: .625rem .625rem .5rem; background: #1c0405; box-shadow: inset 0 0 0 .125rem #000, 0 0 0 .125rem #a8a89e; color: #ff3b24; font: 400 1rem/1rem var(--lcd); }
+.meter-led p span { display: block; color: #c4281a; }
+.meter-led p b { display: block; overflow: hidden; min-height: 2rem; margin-top: .375rem; font: 400 2rem/2rem var(--lcd); white-space: nowrap; }
+.meter-status { position: absolute; top: .625rem; right: .625rem; color: #c4281a; }
+.meter em { color: #1a3cc0; font: italic 700 1.25rem/1.5rem var(--plain); }
+.meter button { min-width: 6rem; min-height: 2.5rem; border: 0; background: #2f6cf0; color: #fff; font-weight: 700; box-shadow: inset -.125rem -.125rem #0c2f9c, inset .125rem .125rem #9cc0ff; }
+.meter button:active { box-shadow: inset .125rem .125rem #0c2f9c; }
+
+/* ---- The phone ---------------------------------------------------------------- */
+.phone { position: relative; flex: none; margin-top: calc(var(--u) * 14); }
+.phone-body { width: 100%; }
+.phone-keys, .phone-digits { position: absolute; display: grid; margin: 0; padding: 0; list-style: none; }
+.phone-keys li { display: grid; padding: var(--gap-y) var(--gap-x); }
+.phone-keys a { display: flex; align-items: center; gap: .5rem; min-width: 0; padding: 0 .625rem; color: #14141c; text-decoration: none; }
+/* Room for the cord that hangs down along the first column. */
+html:not([data-screen="wide"]) .phone-keys li:nth-child(odd) a { padding-left: 1rem; }
+.phone-keys .contact-primary-cta { font-weight: 700; }
+.phone-digits button { margin: var(--gap-y) var(--gap-x); padding: 0; border: 0; background: none; }
+/* A key that goes down loses its light edge. */
+:is(.phone-keys a, .phone-digits button):hover { background: repeating-conic-gradient(rgb(20 70 204 / 30%) 0 25%, transparent 0 50%) 0 0 / .25rem .25rem; }
+:is(.phone-keys a, .phone-digits button):active { background: repeating-conic-gradient(rgb(20 16 8 / 55%) 0 25%, transparent 0 50%) 0 0 / .25rem .25rem; }
+.portfolio-shell :is(.phone-keys a, .phone-digits button):focus-visible { outline: .125rem dotted #14141c; outline-offset: -.375rem; }
+.phone-cord { position: absolute; z-index: 2; max-width: none; image-rendering: pixelated; pointer-events: none; }
+.phone-handset { position: absolute; z-index: 3; cursor: grab; touch-action: pan-y; will-change: transform; }
+.phone-handset:active { cursor: grabbing; }
+
+html[data-screen="wide"] .wartel { --u: min((100vw - 29rem) / 360, (100svh - var(--bar) - 3.5rem) / 222, 3.3px); padding-inline: 2rem; }
+html[data-screen="wide"] .wartel-sign { width: min(100%, 84rem); }
+html[data-screen="wide"] .booth { grid-template-columns: 24.5rem auto; align-items: end; justify-content: center; gap: 2.5rem; margin-top: 1.5rem; }
+html[data-screen="wide"] .booth-tariff { display: block !important; width: 11rem; margin: .25rem 0 1rem 1rem; }
