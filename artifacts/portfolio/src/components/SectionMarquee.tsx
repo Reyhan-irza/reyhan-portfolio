@@ -1,7 +1,12 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "../lib/motion";
+import { pixel } from "../lib/pixel";
 
-export default function SectionMarquee({ text, reverse = false }: { text: string; reverse?: boolean }) {
+/** Copies in each half of the loop: one half has to be wider than its box, or the end of the strip shows. */
+const COPIES = 3;
+
+/** Running text the way the <marquee> tag did it: in little jumps, never a smooth glide. */
+export default function SectionMarquee({ text }: { text: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const root = ref.current;
@@ -9,18 +14,16 @@ export default function SectionMarquee({ text, reverse = false }: { text: string
     const track = root.firstElementChild as HTMLElement;
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      const tween = gsap.fromTo(track, { xPercent: reverse ? -50 : 0 }, {
-        xPercent: reverse ? 0 : -50, duration: 1, repeat: -1, ease: "none", paused: true,
-      });
-      const resize = new ResizeObserver(() => tween.timeScale(52 / Math.max(1, track.offsetWidth / 2)));
-      resize.observe(track);
+      const place = { at: 0 }, half = track.offsetWidth / 2;
+      const setX = gsap.quickSetter(track, "x", "px");
+      const tween = gsap.to(place, { at: half, duration: half / pixel() / 26, repeat: -1, ease: "none", paused: true, onUpdate: () => { const step = pixel() * 2; setX(-Math.round(place.at / step) * step); } });
       const observer = new IntersectionObserver(([entry]) => tween.paused(!entry.isIntersecting));
       observer.observe(root);
-      return () => { resize.disconnect(); observer.disconnect(); };
+      return () => { observer.disconnect(); tween.kill(); gsap.set(track, { clearProps: "transform" }); };
     });
     return () => media.revert();
-  }, [reverse]);
-  return <div ref={ref} className="section-marquee" aria-hidden="true"><div>{[0,1].map(i =>
-    <span key={i}>{[0,1].map(j => <b key={j}>{text}<i>·</i></b>)}</span>
+  }, [text]);
+  return <div ref={ref} className="section-marquee" aria-hidden="true"><div>{[0, 1].map(i =>
+    <span key={i}>{Array.from({ length: COPIES }, (_, j) => <b key={j}>{text}<i>***</i></b>)}</span>
   )}</div></div>;
 }

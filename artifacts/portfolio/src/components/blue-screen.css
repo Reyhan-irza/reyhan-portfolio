@@ -1,0 +1,11 @@
+.blue-screen { position: fixed; z-index: 110; inset: 0; display: grid; place-items: center; padding: 1.5rem; background: #0000aa; color: #fff; font: 400 1.25rem/2rem var(--mono); outline: 0; cursor: none; }
+.blue-screen > div { display: grid; gap: 2rem; width: min(100%, 72rem); }
+.blue-screen :is(p, ul) { margin: 0; }
+.blue-screen > div > p { text-align: center; }
+.blue-screen b { padding: .25rem 1rem; background: #aaa; color: #0000aa; font-weight: 400; text-transform: uppercase; }
+.blue-screen ul { margin-top: 2rem; padding: 0; list-style: none; }
+.blue-screen li { padding-left: 2rem; text-indent: -2rem; }
+.blue-screen li::before { content: "*  "; white-space: pre; }
+.blue-screen i { font-style: normal; animation: caret 1.06s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+html[data-screen="wide"] .blue-screen { font-size: 1.25rem; }

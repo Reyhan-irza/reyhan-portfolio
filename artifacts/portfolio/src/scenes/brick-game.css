@@ -1,0 +1,75 @@
+/* Skills: the front of a brick game's box, with the toy itself on it. --u is a 94th of the toy's height. */
+.skills { position: relative; overflow: clip; }
+.skills-stage { position: relative; box-sizing: border-box; min-height: calc(100svh + var(--chin)); }
+.skills-city { position: absolute !important; inset: 0; width: 100%; height: 100%; }
+.skills-title { position: relative; aspect-ratio: 430 / 148; user-select: none; }
+.skills-title > [data-word] { position: absolute; inset: 0; }
+.skills-title .pixel-art { width: 100%; }
+
+.skills-lists { position: relative; box-sizing: border-box; padding: 1rem 1.25rem 1.125rem; background: #fff6d8; color: #1a1208; box-shadow: inset 0 0 0 .25rem #1a1208; }
+.skills-index { margin: 0 0 .75rem; padding: .25rem .75rem .375rem; background: #14408c; color: #ffe23a; font-weight: 700; text-transform: uppercase; }
+.skills-group h3 { margin: 0; color: #a8126a; font-weight: 700; }
+.skills-group ul { margin: 0; padding: 0; list-style: none; }
+.skills-group li { display: flex; align-items: flex-start; gap: .5rem; padding-left: .25rem; }
+/* One box per name, ticked when its piece has landed. */
+.skills-group li::before { content: ""; flex: none; box-sizing: border-box; width: .875rem; height: .875rem; margin-top: .3125rem; border: .125rem solid #1a1208; }
+.skills-group li[data-lit]::before { background: #1a1208; box-shadow: inset 0 0 0 .125rem #fff6d8; }
+.skills-group li[data-now] { background: #1a1208; color: #ffe23a; font-weight: 700; }
+.skills-group li[data-now]::before { visibility: hidden; }
+@media (hover: hover) { .skills-group li:hover { background: #ffe23a; color: #1a1208; } }
+
+.skills-strip { position: relative; display: flex; align-items: center; gap: 1.25rem; box-sizing: border-box; height: 2rem; background: #ffe23a; color: #1a1208; box-shadow: inset 0 .25rem #1a1208; white-space: nowrap; }
+
+/* ---- The toy ------------------------------------------------------------- */
+.gimbot { --u: calc(var(--tall) / 94); position: relative; flex: none; width: calc(var(--u) * 50); height: var(--tall); user-select: none; -webkit-user-select: none; }
+.gimbot-shell { position: absolute !important; top: calc(var(--u) * -6); left: calc(var(--u) * -5); width: calc(var(--u) * 60); }
+.gimbot-glass { position: absolute; left: calc(50% - var(--u) * 15.75); top: calc(50% - var(--u) * 38.4); width: calc(var(--u) * 31.5); height: calc(var(--u) * 42); background: #a3ab7c; color: #1c2414; box-shadow: inset .25rem .25rem #7c8459, inset -.125rem -.125rem #bcc498; }
+.gimbot-well { position: absolute; inset: .25rem .125rem .125rem .25rem; }
+.gimbot-well canvas { position: absolute; image-rendering: pixelated; }
+.gimbot-side { position: absolute; inset: 0; margin: 0; font: 400 1rem/1rem var(--lcd); }
+.gimbot-side > div { position: absolute; right: .125rem; width: calc(var(--cell, 1rem) * 4.5); text-align: left; }
+.gimbot-side > .gimbot-next { top: calc(var(--cell, 1rem) * var(--next, 5) - 1.125rem); } .gimbot-side > div:last-child { top: calc(var(--cell, 1rem) * (var(--next, 5) + 3)); }
+.gimbot-side > div:first-child { top: .25rem; }
+.gimbot-side :is(dt, dd) { margin: 0; }
+.gimbot button { position: absolute; padding: 0; border: 0; background: none; color: #fff; touch-action: manipulation; }
+.portfolio-shell .gimbot button:focus-visible { outline: .25rem solid #ff0; outline-offset: .125rem; }
+/* Printed next to the two small buttons. */
+.gimbot-small { left: calc(50% + (var(--x) - 2.8) * var(--u)); top: calc(50% + var(--y) * var(--u)); height: max(24px, 2.25rem); padding: 0 .25rem 0 calc(var(--u) * 6) !important; translate: 0 -50%; font: 400 1rem/1rem var(--lcd); text-align: left; }
+.gimbot-small[aria-pressed="false"] { text-decoration: line-through; }
+.gimbot-key { left: calc(50% + (var(--x) - var(--r)) * var(--u)); top: calc(50% + (var(--y) - var(--r)) * var(--u)); width: calc(var(--r) * 2 * var(--u)); height: calc(var(--r) * 2 * var(--u)); border-radius: 50%; }
+.gimbot-key::before { content: ""; position: absolute; inset: 0; background: center / 1.125rem 1.125rem no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M4 2h1v1h1v1h1v1h1v1H1V5h1V4h1V3h1z' fill='%237a4600'/%3E%3C/svg%3E"); image-rendering: pixelated; }
+.gimbot-key[data-key="left"]::before { rotate: -90deg; } .gimbot-key[data-key="right"]::before { rotate: 90deg; } .gimbot-key[data-key="down"]::before { rotate: 180deg; } .gimbot-key[data-key="big"]::before { display: none; }
+/* A pressed button goes dark in the stipple old screens used for shade. */
+.gimbot-key:active::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(#3a1c0099 0 25%, #0000 0 50%) 0 0 / .25rem .25rem; }
+.gimbot-key span { position: absolute; top: calc(100% + .25rem); left: 50%; translate: -50% 0; color: #ffe23a; font: 400 1rem/1rem var(--lcd); }
+
+/* ---- A computer screen ---------------------------------------------------- */
+html[data-screen="wide"] {
+  .skills-stage { --rows: calc(100svh - var(--bar)); --tall: round(down, min(var(--rows) - 1.5rem, 54rem), calc(var(--px) * 2)); --list: 17.5rem; height: 100svh; min-height: 0; display: grid; grid-template: "title toy" auto "lists toy" auto / auto auto; justify-content: center; align-content: center; gap: .5rem clamp(2rem, 7vw, 9rem); padding: 0 1rem calc(var(--bar) + 1.75rem); }
+  .skills-title { grid-area: title; justify-self: start; width: round(down, min((var(--rows) - var(--list) - 3.5rem) * 2.9, 100vw - var(--tall) * .532 - 9rem, 66rem), var(--px)); margin-left: -.5rem; }
+  .skills-lists { grid-area: lists; align-self: start; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: 1.5rem; min-width: 51rem; }
+  .skills-index { grid-column: 1 / -1; }
+  .skills-strip { position: absolute; inset: auto 0 var(--bar); padding-left: max(1rem, 50vw - 42rem); }
+  .gimbot { grid-area: toy; align-self: center; margin-bottom: -1.75rem; }
+}
+html[data-screen="wide"]:not([data-rows="tall"]) .skills-group:nth-of-type(1) ul { columns: 2; column-gap: 1rem; }
+html[data-screen="wide"][data-rows="tall"] .skills-stage { --list: 22.5rem; }
+
+/* ---- Phones and narrow windows: the toy first, the printed list below the fold --------------------------- */
+html:not([data-screen="wide"]) {
+  .skills-stage { --tall: round(down, min(100svh - var(--bar) - min(100vw - 2rem, 40rem) * .344 - 6rem, (100vw - 2rem) * 1.8), calc(var(--px) * 2)); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; row-gap: .5rem; padding-top: .75rem; }
+  .skills-title { width: round(down, min(100vw - 2rem, 40rem), var(--px)); }
+  .skills-strip { order: 2; flex-direction: column; gap: 0; width: 100%; height: auto; padding: .5rem 1rem .25rem; }
+  .skills-battery { display: none; }
+  .skills-lists { order: 3; width: calc(100% - 2rem); max-width: 40rem; margin-block: calc(1rem + var(--bar) + var(--chin)) calc(1.5rem + var(--bar)); }
+  .skills-group + .skills-group { margin-top: .75rem; }
+  .skills-group ul { columns: 2; column-gap: 1rem; }
+}
+/* A phone on its side: the toy stands next to the title. */
+html[data-rows="low"]:not([data-screen="wide"]) {
+  .skills-stage { --tall: round(down, 100svh - var(--bar) - 1rem, calc(var(--px) * 2)); grid-template: "title toy" 1fr "strip toy" auto "lists lists" auto / minmax(0, 1fr) auto; column-gap: 1.5rem; padding: .5rem 1.5rem 0; }
+  .skills-title { grid-area: title; align-self: center; width: 100%; }
+  .skills-strip { grid-area: strip; align-self: start; }
+  .gimbot { grid-area: toy; }
+  .skills-lists { grid-area: lists; width: 100%; max-width: none; }
+}

@@ -15,12 +15,11 @@ const sizeClasses: Record<BrandLogoSize, string> = {
   custom: "",
 };
 
-export const BRAND_LOGO_SRC = `${import.meta.env.BASE_URL}brand/rv-logo.webp`;
-export const BRAND_LOGO_INTRO_SRC = `${import.meta.env.BASE_URL}brand/rv-logo-intro.webp`;
+export const BRAND_LOGO_SRC = `${import.meta.env.BASE_URL}brand/vierlyk-mark.svg`;
 
 export default function BrandLogo({
   size = "md",
-  alt = "Reyhan Irza Alvano RV logo",
+  alt = "Logo Vierlyk",
   className = "",
   fetchPriority,
   loading,

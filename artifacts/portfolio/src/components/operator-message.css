@@ -1,0 +1,4 @@
+.operator { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--bar) + 1.5rem); width: max-content; max-width: calc(100% - 1.5rem); transform: translateX(-50%); pointer-events: none; }
+.operator .window { width: min(100%, 34rem); animation: operator-in .16s steps(4); }
+.operator-text { display: flex; align-items: center; gap: 1.25rem; padding: 1.125rem 1.25rem 1.25rem 1rem; }
+@keyframes operator-in { from { transform: scale(.4); opacity: 0; } }

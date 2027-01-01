@@ -1,0 +1,14 @@
+/* The blue screen of Windows 98, for an address that leads nowhere. */
+.lost { display: grid; align-content: center; justify-content: center; gap: 2rem; box-sizing: border-box; min-height: 100dvh; padding: 2rem 1rem; background: #0000aa; color: #fff; font: 400 1.25rem/2rem var(--mono); }
+.lost > * { box-sizing: border-box; width: min(100%, 68rem); margin: 0; overflow-wrap: anywhere; }
+.lost h1 { justify-self: center; width: auto; padding: 0 1rem; background: #aaa; color: #0000aa; }
+.lost b { color: #ffff55; font-weight: 400; }
+.lost ul { padding: 0; list-style: none; }
+.lost li { padding-left: 2rem; text-indent: -2rem; }
+.lost li::before { content: "*  "; white-space: pre; }
+.lost p:last-child { text-align: center; }
+.lost a { padding: .25rem .5rem; background: #aaa; color: #0000aa; text-decoration: none; }
+.lost a:is(:hover, :focus-visible) { background: #ffff55; outline: 0; }
+.lost i { font-style: normal; animation: lost-cursor 1.06s steps(1) infinite; }
+@keyframes lost-cursor { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lost i { animation: none; } }

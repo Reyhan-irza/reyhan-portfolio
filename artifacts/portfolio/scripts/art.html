@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Art</title>
+<style>
+@font-face{font-family:"Vierlyk 95";src:url(/src/assets/type/vierlyk-95.ttf)}@font-face{font-family:"Vierlyk 95";src:url(/src/assets/type/vierlyk-95-bold.ttf);font-weight:700}
+@font-face{font-family:"Vierlyk Pixel";src:url(/src/assets/type/vierlyk-pixel.ttf)}@font-face{font-family:"Vierlyk Mono";src:url(/src/assets/type/vierlyk-mono.ttf)}
+body{margin:0;background:#777}canvas{display:block}</style>
+<script type="module">
+const sheets = import.meta.glob("./art/*.js"), pictures = {};
+for (const load of Object.values(sheets)) Object.assign(pictures, (await load()).default ?? {});
+await Promise.all(["10px 'Vierlyk 95'", "700 10px 'Vierlyk 95'", "10px 'Vierlyk Pixel'", "10px 'Vierlyk Mono'"].map(font => document.fonts.load(font)));
+/** Every module in art/ hands over functions that return a canvas, by the name of the file they become. */
+window.pictures = Object.keys(pictures);
+window.draw = async name => { const { canvas, quality = .86, type = "image/webp" } = await pictures[name](); document.body.replaceChildren(canvas); return { data: canvas.toDataURL(type, quality).split(",")[1], type, width: canvas.width, height: canvas.height }; };
+</script>

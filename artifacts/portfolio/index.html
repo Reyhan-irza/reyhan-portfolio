@@ -9,8 +9,8 @@
     <meta name="description" content="Vierlykirk adalah portfolio Reyhan Irza Alvano, student developer dari Lubuk Basung, Indonesia. Proyek web dengan React dan TypeScript, seperti VIREON Library dan website TJKT." />
     <meta name="author" content="Reyhan Irza Alvano" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#05070b" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#008080" />
+    <meta name="color-scheme" content="light" />
     <script>document.documentElement.classList.add("js");</script>
     <meta name="application-name" content="Vierlykirk" />
     <link rel="canonical" href="https://www.vierlykirk.my.id/" />
@@ -27,14 +27,14 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Silver metallic RV monogram with blue light beside the name Reyhan Irza Alvano." />
+    <meta property="og:image:alt" content="Ruang keluarga 90-an dengan TV tabung yang menampilkan logo emas Vierlykirk." />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Vierlykirk — Reyhan Irza Alvano, Student Developer" />
     <meta name="twitter:description" content="Vierlykirk adalah portfolio Reyhan Irza Alvano, student developer dari Lubuk Basung, Indonesia. Proyek web dengan React dan TypeScript, seperti VIREON Library dan website TJKT." />
     <meta name="twitter:image" content="https://www.vierlykirk.my.id/opengraph.jpg" />
-    <meta name="twitter:image:alt" content="Silver metallic RV monogram with blue light beside the name Reyhan Irza Alvano." />
+    <meta name="twitter:image:alt" content="Ruang keluarga 90-an dengan TV tabung yang menampilkan logo emas Vierlykirk." />
 
     <script type="application/ld+json">
       {
@@ -69,36 +69,49 @@
       }
     </script>
 
-    <!-- Start the logo fetch before the React entry and GSAP are evaluated. -->
+    <!-- The room picture is the first thing on screen. -->
+    <link rel="preload" as="image" href="%BASE_URL%room/wide.webp" fetchpriority="high" media="(prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1/1)" />
+    <link rel="preload" as="image" href="%BASE_URL%room/tall.webp" fetchpriority="high" media="(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1)" />
+    <link rel="preload" as="font" type="font/ttf" href="/src/assets/type/vierlyk-95.ttf" crossorigin />
+    <link rel="preload" as="font" type="font/ttf" href="/src/assets/type/vierlyk-95-bold.ttf" crossorigin />
+    <link rel="preload" as="font" type="font/ttf" href="/src/assets/type/vierlyk-pixel.ttf" crossorigin />
+    <link rel="preload" as="font" type="font/ttf" href="/src/assets/type/vierlyk-mono.ttf" crossorigin />
+    <!-- Start fetching the station's title before the React entry and GSAP are evaluated. -->
+    <link rel="preload" as="image" href="%BASE_URL%brand/cinematic/ident.webp" media="(prefers-reduced-motion: no-preference)" />
     <link rel="preload" as="image" href="%BASE_URL%brand/cinematic/p1.webp" media="(prefers-reduced-motion: no-preference)" />
     <link rel="preload" as="image" href="%BASE_URL%brand/cinematic/p2.webp" media="(prefers-reduced-motion: no-preference)" />
     <link rel="preload" as="image" href="%BASE_URL%brand/cinematic/p3.webp" media="(prefers-reduced-motion: no-preference)" />
-    <link rel="preload" as="image" href="%BASE_URL%brand/cinematic/full.webp" media="(prefers-reduced-motion: no-preference)" />
+    <link rel="preload" as="image" href="/src/assets/art/kredit.webp" media="(prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1/1)" />
+    <link rel="preload" as="image" href="/src/assets/art/kredit-hp.webp" media="(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1)" />
 
-    <!-- RV brand icons, all derived from the master mark -->
-    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32.png?v=2" />
-    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%favicon-192.png?v=2" />
-    <link rel="icon" type="image/png" sizes="512x512" href="%BASE_URL%favicon-512.png?v=2" />
-    <link rel="icon" type="image/x-icon" href="%BASE_URL%favicon.ico?v=2" />
-    <link rel="shortcut icon" type="image/png" href="%BASE_URL%favicon.png?v=2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png?v=2" />
+    <!-- Icons, all made from the Vierlyk mark by scripts/build-brand.mjs -->
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32.png?v=4" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%favicon-192.png?v=4" />
+    <link rel="icon" type="image/png" sizes="512x512" href="%BASE_URL%favicon-512.png?v=4" />
+    <link rel="icon" type="image/x-icon" href="%BASE_URL%favicon.ico?v=4" />
+    <link rel="shortcut icon" type="image/png" href="%BASE_URL%favicon.png?v=4" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png?v=4" />
 
   </head>
   <body>
     <noscript>
       <main>
         <h1>Vierlykirk — Reyhan Irza Alvano</h1>
-        <p>Student Developer · Lubuk Basung, Indonesia</p>
-        <h2>Selected projects</h2>
+        <p>Pelajar dan pengembang web, Lubuk Basung, Indonesia</p>
+        <h2>Proyek</h2>
         <ul>
-          <li><a href="https://tjkt-tech.vercel.app">TJKT</a></li>
           <li><a href="https://vireon-lib.vercel.app">VIREON Library</a></li>
-          <li><a href="https://www.vierlykirk.my.id/">Reyhan WhatsApp Portfolio</a></li>
+          <li><a href="https://tjkt-tech.vercel.app">TJKT</a></li>
+          <li><a href="https://nmart-demo.vercel.app">N'Mart Swalayan (contoh rancangan)</a></li>
+          <li><a href="https://kopi-4-mata-demo.vercel.app">Kopi 4 Mata (konsep demo)</a></li>
+          <li><a href="https://www.vierlykirk.my.id/">Vierlykirk</a></li>
         </ul>
         <a href="https://github.com/Reyhan-irza">GitHub · Reyhan-irza</a>
       </main>
     </noscript>
     <div id="root"></div>
+    <!-- The room the intro opens in, on screen while the rest is still on its way. React replaces it with the same picture. -->
+    <script>if (location.pathname === "%BASE_URL%") document.getElementById("root").innerHTML = '<div class="room-stage first-frame"></div>';</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,0 +1,82 @@
+/* Penghargaan: continuous paper comes out of the nine-pin printer on the operator's table, and passes the papers on the wall.
+   Everything follows from the width of a certificate (--sheet). --p is one unit of the printer as drawn (scripts/art/office.js). */
+.printout {
+  --rows: calc(100svh - var(--bar)); --strip: 2.5rem; --sheet: round(down, min(100vw - 2 * var(--strip) - 1rem, (var(--rows) - 3.5rem) / 1.014, 60rem), var(--px)); --roll: calc(var(--sheet) + 2 * var(--strip));
+  --p: calc(var(--roll) * 1.45 / 420); --printer: calc(var(--p) * 92 + var(--bar) + var(--chin));
+  position: relative; overflow: clip; padding-bottom: var(--printer); color: #24242e; background: repeating-conic-gradient(#8fa58a 0 25%, #99af93 0 50%) 0 0 / .25rem .25rem;
+}
+.printout :is(h2, h3, p) { margin: 0; }
+
+/* ---- The wall ----------------------------------------------------------------- */
+.printout-head { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; box-sizing: border-box; height: calc(100svh - var(--printer)); padding: 2rem 1rem 0; }
+/* A banner is the same paper turned on its side, with the holes above and below. */
+.printout-head h2 {
+  box-sizing: border-box; width: 100%; max-width: 84rem; margin-inline: auto; padding: 3rem 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center;
+  background: var(--holes) 0 .25rem / 2rem 2rem repeat-x, var(--holes) 0 calc(100% - .25rem) / 2rem 2rem repeat-x, linear-gradient(#b9c4b4 0 0) 0 2.375rem / 100% .125rem no-repeat, linear-gradient(#b9c4b4 0 0) 0 calc(100% - 2.375rem) / 100% .125rem no-repeat, #fdfdf6;
+  box-shadow: .375rem .5rem 0 rgb(30 42 28 / 45%);
+}
+.printout { --holes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23475543' d='M6 5h4v1h1v4h-1v1H6v-1H5V6h1z'/%3E%3Cpath fill='%238fa58a' d='M6 7h4v1h1v2h-1v1H6v-1H5V8h1z'/%3E%3C/svg%3E"); }
+.printout canvas { image-rendering: pixelated; }
+.printout-poster { display: none !important; }
+html[data-screen="wide"] .printout-poster { display: block !important; position: absolute !important; width: min(18rem, (100vw - var(--roll)) / 2 - 2rem); }
+html[data-screen="wide"] .printout-poster:nth-of-type(1) { top: 104svh; left: calc((100vw - var(--roll)) / 4); translate: -50% 0; }
+html[data-screen="wide"] .printout-poster:nth-of-type(2) { top: 208svh; right: calc((100vw - var(--roll)) / 4); translate: 50% 0; }
+html[data-screen="wide"] .printout-poster:nth-of-type(3) { top: 322svh; left: calc((100vw - var(--roll)) / 4); translate: -50% 0; }
+
+/* ---- The printer ----------------------------------------------------------- */
+.printer { position: relative; z-index: 3; height: var(--printer); pointer-events: none; background: linear-gradient(#5c3a20 0 0) 0 100% / 100% calc(var(--bar) + var(--chin) + var(--p) * 10) no-repeat, linear-gradient(#a8774a 0 0) 0 100% / 100% calc(var(--bar) + var(--chin) + var(--p) * 17) no-repeat; }
+.printer-set { position: absolute; left: calc(50% - var(--p) * 210); top: calc(var(--p) * -5); width: calc(var(--p) * 420); pointer-events: auto; }
+.printer-rail { position: absolute; left: calc(var(--p) * 56); top: calc(var(--p) * 23); width: calc(var(--p) * 306); height: calc(var(--p) * 11); opacity: .8; }
+.printer-rail i { position: absolute; left: 0; top: 0; width: calc(var(--p) * 26); height: 100%; background: linear-gradient(90deg, #0c0c10 20%, #c9a227 0 32%, #2c2d33 0 68%, #c9a227 0 80%, #0c0c10 0); will-change: transform; }
+.printer-knob { position: absolute; left: calc(var(--p) * 402); top: calc(var(--p) * 20); width: calc(var(--p) * 15); height: calc(var(--p) * 22); overflow: hidden; cursor: ns-resize; touch-action: none; }
+.printer-knob i { position: absolute; inset: -1rem 15% -1rem 20%; background: repeating-linear-gradient(#45474e 0 .125rem, #17181c 0 .5rem); }
+.printer-knob::before { content: ""; position: absolute; inset: 0 -2rem; }
+.printer-panel { position: absolute; right: calc(var(--p) * 22); top: calc(var(--p) * 53); display: flex; align-items: center; gap: .75rem; box-sizing: border-box; height: calc(var(--p) * 27); padding: 0 .75rem; background: #34363c; color: #e9e6da; font: 400 1rem/1rem var(--lcd); white-space: nowrap; }
+.printer-lights { display: grid; grid-template-columns: auto auto; align-items: center; gap: .375rem; }
+.printer-lights i { width: .625rem; height: .375rem; background: #3dff6e; }
+.printer-lights i + i, .printer-lights i:nth-of-type(2) { background: #ffb01e; }
+.printer-panel button { min-height: 2rem; padding: .25rem .625rem .125rem; border: 0; background: #b9b5a4; color: #1b1c20; font: inherit; box-shadow: inset -.125rem -.125rem #6c695f, inset .125rem .125rem #efecdf; }
+.printer-panel button:active { box-shadow: inset .125rem .125rem #6c695f; }
+
+/* ---- Continuous paper --------------------------------------------------------- */
+/* It starts behind the printer, so the first sheet has to come out as well. */
+.paper {
+  position: relative; z-index: 1; box-sizing: border-box; width: var(--roll); margin: calc(var(--printer) * -1) auto 0; padding-inline: var(--strip);
+  background: var(--holes) .125rem 0 / 2rem 2rem repeat-y, var(--holes) calc(100% - .125rem) 0 / 2rem 2rem repeat-y, repeating-linear-gradient(#b9c4b4 0 .125rem, transparent 0 .375rem) 2.25rem 0 / .125rem 100% no-repeat, repeating-linear-gradient(#b9c4b4 0 .125rem, transparent 0 .375rem) calc(100% - 2.25rem) 0 / .125rem 100% no-repeat, repeating-linear-gradient(#fdfdf6 0 3rem, #dcefdc 0 6rem);
+  box-shadow: .375rem 0 0 rgb(30 42 28 / 45%); font: 400 1.25rem/1.5rem var(--mono);
+}
+.sheet { padding: 1.5rem 0 1.5rem; text-align: center; }
+/* The perforation between two pages. */
+.sheet + .sheet { background: repeating-linear-gradient(90deg, #8a9686 0 .375rem, transparent 0 .625rem) 0 0 / 100% .125rem no-repeat; }
+.sheet-line { display: flex; justify-content: space-between; gap: .5rem; padding-bottom: 1.5rem; white-space: nowrap; }
+.sheet-result { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.sheet h3 { margin: 1.5rem auto 0; font-weight: 400; text-transform: uppercase; text-wrap: balance; }
+.sheet-certificate { display: block; width: var(--sheet); margin: 1.5rem 0; }
+.sheet-certificate img { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 1.4; object-fit: contain; border: .125rem solid #24242e; background: #fff; }
+.sheet-text { text-wrap: pretty; }
+.sheet-actions { display: grid; justify-items: center; margin-top: .75rem; }
+/* Choices on paper are set in brackets, as in every program without a mouse. */
+.sheet-actions a { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 .25rem; color: #24242e; text-decoration: none; }
+.sheet-actions a::before { content: "[ "; white-space: pre; } .sheet-actions a::after { content: " ]"; white-space: pre; }
+.sheet-actions a:hover { background: #24242e; color: #fdfdf6; }
+@media (pointer: coarse) { .sheet-actions a { min-height: 3.25rem; } }
+
+html:not([data-screen="wide"]) {
+  /* Condensed print for the long lines. */
+  :is(.sheet-meta, .sheet-text, .sheet-actions) { font: 400 1.25rem/1.5rem var(--ui); }
+  .sheet-actions { font-weight: 700; }
+  .printout-head h2 { padding-inline: 1rem; }
+  .printer-panel { inset: calc(var(--p) * 48) auto auto 50%; translate: -50% 0; height: auto; padding: 0; background: none; }
+  .printer-lights, .printer-panel button:first-of-type { display: none; }
+  .printer-panel button { min-height: 2.875rem; padding-inline: 1rem; font-size: 1rem; }
+  .printer-panel button::before { content: ""; position: absolute; inset: -.5rem -1rem; }
+}
+
+/* Without the scroll scene the printer stands on top of what it printed. */
+@media (prefers-reduced-motion: reduce), (max-height: 439px) {
+  .printout { --sheet: round(down, min(100vw - 2 * var(--strip) - 1rem, 46rem), var(--px)); padding-bottom: calc(var(--bar) + 2rem); }
+  .printout-head { height: auto; padding: 3rem 1rem 2rem; }
+  .printer { height: calc(var(--p) * 92); background: none; }
+  .printer-knob, .printer-panel, .printer-rail { display: none; }
+  .paper { margin-top: calc(var(--p) * -40); padding-top: calc(var(--p) * 40); }
+}
