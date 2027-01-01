@@ -13,7 +13,8 @@ export function pickRoomTier(): RoomTier {
   if (query("(prefers-reduced-motion: reduce)")) return "still";
   if (!query("(min-width: 1024px) and (min-aspect-ratio: 5/4) and (hover: hover) and (pointer: fine)")) return "still";
   const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } };
-  if (device.connection?.saveData || /(^|-)2g|3g/.test(device.connection?.effectiveType ?? "")) return "still";
+  // Not "3g": a fast line is called that too when the servers are slow to answer, as they are for the first visitor in a while.
+  if (device.connection?.saveData || /2g/.test(device.connection?.effectiveType ?? "")) return "still";
   if ((device.deviceMemory ?? 8) < 4 || (device.hardwareConcurrency ?? 8) < 4) return "still";
   try {
     const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });

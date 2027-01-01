@@ -57,3 +57,25 @@ test("the portfolio stays complete without its 3D room", { timeout: 90_000 }, as
     });
   }
 });
+
+test("only a really slow line costs a desktop its 3D room", { timeout: 60_000 }, async () => {
+  const rooms = {};
+  for (const type of ["4g", "3g", "2g"]) {
+    const context = await site.browser.newContext({ viewport: { width: 1280, height: 720 } });
+    try {
+      await mockServices(context);
+      await context.addInitScript((effectiveType) => {
+        Object.defineProperties(navigator, { connection: { value: { effectiveType, saveData: false } }, deviceMemory: { value: 8 }, hardwareConcurrency: { value: 8 } });
+        // The browser of the tests may have no graphics card, so the question whether there is one gets a yes.
+        const original = HTMLCanvasElement.prototype.getContext, card = { getExtension: () => null, getParameter: () => "Graphics card" };
+        HTMLCanvasElement.prototype.getContext = function (kind, options) { return options?.failIfMajorPerformanceCaveat ? card : original.call(this, kind, options); };
+      }, type);
+      const page = await context.newPage();
+      await page.goto(site.baseUrl);
+      rooms[type] = await page.locator(".room-stage").evaluate((stage) => "live" in stage.dataset);
+    } finally {
+      await context.close();
+    }
+  }
+  assert.deepEqual(rooms, { "4g": true, "3g": true, "2g": false });
+});
